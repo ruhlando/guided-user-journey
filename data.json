@@ -1,0 +1,1687 @@
+{
+    "storageObjects": [
+        {
+            "id": "ecb71a10-5bae-48b9-bd35-d15202359d84",
+            "partitionKey": "etas",
+            "path": "/",
+            "fullPath": "/Certificates",
+            "totalSize": 17240584,
+            "name": "Certificates",
+            "objectType": "FOLDER",
+            "templateId": "",
+            "isPublic": true,
+            "toRemove": false,
+            "status": "RELEASED_WITHOUT_SCAN",
+            "metadata": {
+                "dateCreated": 1747118664483,
+                "dateUpdated": 1759135162248,
+                "dateScanned": 1759134380160,
+                "creator": "nicolas.schoenstein@etas.com",
+                "dateValidFrom": 1747094400000,
+                "folderCount": 0,
+                "fileCount": 58,
+                "version": "1",
+                "comment": "Solveig Mittmann",
+                "contentType": "",
+                "blobUrl": "",
+                "thumbnailUrl": "",
+                "thumbnailContentType": "",
+                "watermark": false,
+                "disclaimer": "No Disclaimer",
+                "parentOwnerRoles": [],
+                "ownerRoles": [],
+                "parentRoles": [],
+                "roles": [],
+                "tags": [],
+                "userLabels": [],
+                "flexibleData": {}
+            },
+            "labels": {
+                "fr_WW": {
+                    "name": "Certificates",
+                    "description": "Certificates"
+                },
+                "en_WW": {
+                    "name": "Certificates",
+                    "description": "Certificates"
+                },
+                "zh_WW": {
+                    "name": "Certificates",
+                    "description": "Certificates"
+                },
+                "ja_WW": {
+                    "name": "Certificates",
+                    "description": "Certificates"
+                },
+                "ko_WW": {
+                    "name": "Certificates",
+                    "description": "Certificates"
+                },
+                "de_WW": {
+                    "name": "Certificates",
+                    "description": "Certificates"
+                }
+            }
+        },
+        {
+            "id": "6ce46f5c-73bb-4bb5-83fc-c07b7251bb94",
+            "partitionKey": "etas",
+            "path": "/",
+            "fullPath": "/faq",
+            "totalSize": 547117327,
+            "name": "faq",
+            "objectType": "FOLDER",
+            "templateId": "",
+            "isPublic": true,
+            "toRemove": false,
+            "status": "RELEASED_WITHOUT_SCAN",
+            "metadata": {
+                "dateCreated": 1737999628000,
+                "dateUpdated": 1758789557370,
+                "dateScanned": 1758789557370,
+                "creator": "bartlomiej.sikora@pl.bosch.com",
+                "dateValidFrom": 1744675200000,
+                "folderCount": 0,
+                "fileCount": 468,
+                "version": "1",
+                "comment": "",
+                "contentType": "",
+                "blobUrl": "",
+                "thumbnailUrl": "",
+                "thumbnailContentType": "",
+                "watermark": false,
+                "disclaimer": "No Disclaimer",
+                "parentOwnerRoles": [],
+                "ownerRoles": [],
+                "parentRoles": [],
+                "roles": [],
+                "tags": [],
+                "userLabels": [],
+                "flexibleData": {}
+            },
+            "labels": {
+                "fr_WW": {
+                    "name": "FAQs",
+                    "description": "FAQs"
+                },
+                "en_WW": {
+                    "name": "FAQs",
+                    "description": "FAQs"
+                },
+                "zh_WW": {
+                    "name": "FAQs",
+                    "description": "FAQs"
+                },
+                "ja_WW": {
+                    "name": "FAQs",
+                    "description": "FAQs"
+                },
+                "ko_WW": {
+                    "name": "FAQs",
+                    "description": "FAQs"
+                },
+                "de_WW": {
+                    "name": "FAQs",
+                    "description": "FAQs"
+                }
+            }
+        },
+        {
+            "id": "e72c0c0b-3aba-4eb1-8af1-33a3aa975688",
+            "partitionKey": "etas",
+            "path": "/",
+            "fullPath": "/kir",
+            "totalSize": 21414776,
+            "name": "kir",
+            "objectType": "FOLDER",
+            "templateId": "",
+            "isPublic": true,
+            "toRemove": false,
+            "status": "RELEASED_WITHOUT_SCAN",
+            "metadata": {
+                "dateCreated": 1737999628000,
+                "dateUpdated": 1749557134990,
+                "dateScanned": 1759512965242,
+                "creator": "bartlomiej.sikora@pl.bosch.com",
+                "dateValidFrom": 1744675200000,
+                "folderCount": 0,
+                "fileCount": 216,
+                "version": "1",
+                "comment": "",
+                "contentType": "",
+                "blobUrl": "",
+                "thumbnailUrl": "",
+                "thumbnailContentType": "",
+                "watermark": false,
+                "disclaimer": "No Disclaimer",
+                "parentOwnerRoles": [],
+                "ownerRoles": [],
+                "parentRoles": [],
+                "roles": [],
+                "tags": [],
+                "userLabels": [],
+                "flexibleData": {}
+            },
+            "labels": {
+                "fr_WW": {
+                    "name": "Known issue reports",
+                    "description": "Known issue reports"
+                },
+                "en_WW": {
+                    "name": "Known issue reports",
+                    "description": "Known issue reports"
+                },
+                "zh_WW": {
+                    "name": "Known issue reports",
+                    "description": "Known issue reports"
+                },
+                "ja_WW": {
+                    "name": "Known issue reports",
+                    "description": "Known issue reports"
+                },
+                "ko_WW": {
+                    "name": "Known issue reports",
+                    "description": "Known issue reports"
+                },
+                "de_WW": {
+                    "name": "Known issue reports",
+                    "description": "Known issue reports"
+                }
+            }
+        },
+        {
+            "id": "d999dc79-fb9a-49cf-aaf9-2fbfd4d32ce7",
+            "partitionKey": "etas",
+            "path": "/",
+            "fullPath": "/terms_and_conditions",
+            "totalSize": 23560571,
+            "name": "terms_and_conditions",
+            "objectType": "FOLDER",
+            "templateId": "",
+            "isPublic": true,
+            "toRemove": false,
+            "status": "RELEASED_WITHOUT_SCAN",
+            "metadata": {
+                "dateCreated": 1737999628000,
+                "dateUpdated": 1754037240796,
+                "dateScanned": 1759512965242,
+                "creator": "bartlomiej.sikora@pl.bosch.com",
+                "dateValidFrom": 1744675200000,
+                "folderCount": 0,
+                "fileCount": 68,
+                "version": "1",
+                "comment": "",
+                "contentType": "",
+                "blobUrl": "",
+                "thumbnailUrl": "",
+                "thumbnailContentType": "",
+                "watermark": false,
+                "disclaimer": "No Disclaimer",
+                "parentOwnerRoles": [],
+                "ownerRoles": [],
+                "parentRoles": [],
+                "roles": [],
+                "tags": [],
+                "userLabels": [],
+                "flexibleData": {}
+            },
+            "labels": {
+                "fr_WW": {
+                    "name": "Terms and conditions",
+                    "description": "Terms and conditions"
+                },
+                "en_WW": {
+                    "name": "Terms and conditions",
+                    "description": "Terms and conditions"
+                },
+                "zh_WW": {
+                    "name": "Terms and conditions",
+                    "description": "Terms and conditions"
+                },
+                "ja_WW": {
+                    "name": "Terms and conditions",
+                    "description": "Terms and conditions"
+                },
+                "ko_WW": {
+                    "name": "Terms and conditions",
+                    "description": "Terms and conditions"
+                },
+                "de_WW": {
+                    "name": "Terms and conditions",
+                    "description": "Terms and conditions"
+                }
+            }
+        },
+        {
+            "id": "2ffd45a6-006e-4532-a242-cae863c14c69",
+            "partitionKey": "etas",
+            "path": "/",
+            "fullPath": "/10282_RTA-OSEK_S12XMW_PDS_v4.0.0.pdf",
+            "totalSize": 355259,
+            "name": "10282_RTA-OSEK_S12XMW_PDS_v4.0.0.pdf",
+            "objectType": "FILE",
+            "templateId": "",
+            "isPublic": true,
+            "toRemove": false,
+            "status": "RELEASED_WITHOUT_SCAN",
+            "metadata": {
+                "dateCreated": 1255651200000,
+                "dateUpdated": 1744709933538,
+                "dateScanned": 1759512965242,
+                "creator": "bartlomiej.sikora@pl.bosch.com",
+                "dateValidFrom": 1744675200000,
+                "folderCount": 0,
+                "fileCount": 0,
+                "version": "1",
+                "comment": "George Bray",
+                "contentType": "application/pdf",
+                "blobUrl": "https://etasdownloadservice3.blob.core.windows.net/download-service-data/10282_RTA-OSEK_S12XMW_PDS_v4.0.0.pdf",
+                "thumbnailUrl": "",
+                "thumbnailContentType": "",
+                "watermark": false,
+                "disclaimer": "No Disclaimer",
+                "parentOwnerRoles": [],
+                "ownerRoles": [],
+                "parentRoles": [],
+                "roles": [],
+                "tags": [
+                    "Technical",
+                    "Documentation",
+                    "Manual",
+                    "RTA-OSEK"
+                ],
+                "userLabels": [],
+                "flexibleData": {}
+            },
+            "labels": {
+                "fr_WW": {
+                    "name": "(en) RTA-OSEK V4.0.1 Port Data Sheet for the Freescale S12X with Metrowerks Compiler",
+                    "description": "RTA-OSEK V4.0.1 Port Data Sheet for the Freescale S12X with Metrowerks Compiler Typical RTOS overheads (based on example 8-task application built with BCC1): 1075 bytes ROM 54 bytes RAM data 189 bytes RAM stack Category 2 ISR Latency: 21 CPU cycles OSEK-OS V2.2 Certified Hardware Environment RTA-OSEK supports all variants of the Freescale S12X family. Software Environment The RTA-OSEK Component for the Freescale S12X was built using the following tools: Metrowerks compiler CHC12 v5.0.28 Build 5051 Metrowerks assembler AHC12 v5.0.28 Build 5051 Metrowerks linker v5.0.26 Build 5051 Please contact ETAS for details about compatibility with newer versions of this compiler."
+                },
+                "en_WW": {
+                    "name": "(en) RTA-OSEK V4.0.1 Port Data Sheet for the Freescale S12X with Metrowerks Compiler",
+                    "description": "RTA-OSEK V4.0.1 Port Data Sheet for the Freescale S12X with Metrowerks Compiler Typical RTOS overheads (based on example 8-task application built with BCC1): 1075 bytes ROM 54 bytes RAM data 189 bytes RAM stack Category 2 ISR Latency: 21 CPU cycles OSEK-OS V2.2 Certified Hardware Environment RTA-OSEK supports all variants of the Freescale S12X family. Software Environment The RTA-OSEK Component for the Freescale S12X was built using the following tools: Metrowerks compiler CHC12 v5.0.28 Build 5051 Metrowerks assembler AHC12 v5.0.28 Build 5051 Metrowerks linker v5.0.26 Build 5051 Please contact ETAS for details about compatibility with newer versions of this compiler."
+                },
+                "zh_WW": {
+                    "name": "(en) RTA-OSEK V4.0.1 Port Data Sheet for the Freescale S12X with Metrowerks Compiler",
+                    "description": "RTA-OSEK V4.0.1 Port Data Sheet for the Freescale S12X with Metrowerks Compiler Typical RTOS overheads (based on example 8-task application built with BCC1): 1075 bytes ROM 54 bytes RAM data 189 bytes RAM stack Category 2 ISR Latency: 21 CPU cycles OSEK-OS V2.2 Certified Hardware Environment RTA-OSEK supports all variants of the Freescale S12X family. Software Environment The RTA-OSEK Component for the Freescale S12X was built using the following tools: Metrowerks compiler CHC12 v5.0.28 Build 5051 Metrowerks assembler AHC12 v5.0.28 Build 5051 Metrowerks linker v5.0.26 Build 5051 Please contact ETAS for details about compatibility with newer versions of this compiler."
+                },
+                "ja_WW": {
+                    "name": "(en) RTA-OSEK V4.0.1 Port Data Sheet for the Freescale S12X with Metrowerks Compiler",
+                    "description": "RTA-OSEK V4.0.1 Port Data Sheet for the Freescale S12X with Metrowerks Compiler Typical RTOS overheads (based on example 8-task application built with BCC1): 1075 bytes ROM 54 bytes RAM data 189 bytes RAM stack Category 2 ISR Latency: 21 CPU cycles OSEK-OS V2.2 Certified Hardware Environment RTA-OSEK supports all variants of the Freescale S12X family. Software Environment The RTA-OSEK Component for the Freescale S12X was built using the following tools: Metrowerks compiler CHC12 v5.0.28 Build 5051 Metrowerks assembler AHC12 v5.0.28 Build 5051 Metrowerks linker v5.0.26 Build 5051 Please contact ETAS for details about compatibility with newer versions of this compiler."
+                },
+                "ko_WW": {
+                    "name": "(en) RTA-OSEK V4.0.1 Port Data Sheet for the Freescale S12X with Metrowerks Compiler",
+                    "description": "RTA-OSEK V4.0.1 Port Data Sheet for the Freescale S12X with Metrowerks Compiler Typical RTOS overheads (based on example 8-task application built with BCC1): 1075 bytes ROM 54 bytes RAM data 189 bytes RAM stack Category 2 ISR Latency: 21 CPU cycles OSEK-OS V2.2 Certified Hardware Environment RTA-OSEK supports all variants of the Freescale S12X family. Software Environment The RTA-OSEK Component for the Freescale S12X was built using the following tools: Metrowerks compiler CHC12 v5.0.28 Build 5051 Metrowerks assembler AHC12 v5.0.28 Build 5051 Metrowerks linker v5.0.26 Build 5051 Please contact ETAS for details about compatibility with newer versions of this compiler."
+                },
+                "de_WW": {
+                    "name": "(en) RTA-OSEK V4.0.1 Port Datenblatt für den Freescale S12X mit Metrowerks Compiler",
+                    "description": "RTA-OSEK V4.0.1 Port Datenblatt für den Freescale S12X mit Metrowerks Compiler Typische von Echtzeitbetriebssystemen benötigte Ressourcen (auf der Basis einer mit BCC1 erstellten 8-Task Applikation): 1075 bytes ROM 54 bytes RAM (Data) 189 bytes RAM (Stack) Kategorie 2 ISR Latenzzeit: 21 CPU-Zyklen OSEK-OS V2.2 zertifiziert HardwareumgebungRTA-OSEK unterstützt alle Varianten der Freescale S12X-Familie. SoftwareumgebungDie RTA-OSEK Komponente für den Freescale S12X wurde mit Hilfe der folgenden Tools erstellt: Metrowerks compiler CHC12 v5.0.28 Build 5051 Metrowerks assembler AHC12 v5.0.28 Build 5051 Metrowerks linker v5.0.26 Build 5051 Bitte setzen Sie sich bezüglich Detailinformationen über die Kompatibilität mit neueren Versionen dieses Compilers mit ETAS in Verbindung."
+                }
+            }
+        },
+        {
+            "id": "bbbf17f0-df48-4a66-ba73-87ceb63c433e",
+            "partitionKey": "etas",
+            "path": "/",
+            "fullPath": "/20201207_PressRelease_ETAS-HIOKI_Busineess_alliance_final_EN.pdf",
+            "totalSize": 903207,
+            "name": "20201207_PressRelease_ETAS-HIOKI_Busineess_alliance_final_EN.pdf",
+            "objectType": "FILE",
+            "templateId": "",
+            "isPublic": true,
+            "toRemove": false,
+            "status": "RELEASED_WITHOUT_SCAN",
+            "metadata": {
+                "dateCreated": 1607990400000,
+                "dateUpdated": 1746018847349,
+                "dateScanned": 1759512965242,
+                "creator": "bartlomiej.sikora@pl.bosch.com",
+                "dateValidFrom": 1744675200000,
+                "folderCount": 0,
+                "fileCount": 0,
+                "version": "1",
+                "comment": "Miwako Masuda",
+                "contentType": "application/pdf",
+                "blobUrl": "https://etasdownloadservice3.blob.core.windows.net/download-service-data/20201207_PressRelease_ETAS-HIOKI_Busineess_alliance_final_EN.pdf",
+                "thumbnailUrl": "",
+                "thumbnailContentType": "",
+                "watermark": false,
+                "disclaimer": "No Disclaimer",
+                "parentOwnerRoles": [],
+                "ownerRoles": [],
+                "parentRoles": [],
+                "roles": [],
+                "tags": [
+                    "Corporate",
+                    "Press Release"
+                ],
+                "userLabels": [],
+                "flexibleData": {}
+            },
+            "labels": {
+                "fr_WW": {
+                    "name": "(en) Business Alliance with HIOKI",
+                    "description": "Business Alliance with HIOKI Business alliance between electrical measuring instrument manufacturer HIOKI and measurement and calibration solutions vendor ETAS HIOKI E.E. Corporation. which engages in electrical measuring instrument development, production, sales, and services, and ETAS K.K., which provides measurement and calibration solutions for ECU software, announce a business alliance.\n\nID 37985 // Original name: 20201207_PressRelease_ETAS-HIOKI_Busineess_alliance_final_EN.pdf"
+                },
+                "en_WW": {
+                    "name": "(en) Business Alliance with HIOKI",
+                    "description": "Business Alliance with HIOKI Business alliance between electrical measuring instrument manufacturer HIOKI and measurement and calibration solutions vendor ETAS HIOKI E.E. Corporation. which engages in electrical measuring instrument development, production, sales, and services, and ETAS K.K., which provides measurement and calibration solutions for ECU software, announce a business alliance.\n\nID 37985 // Original name: 20201207_PressRelease_ETAS-HIOKI_Busineess_alliance_final_EN.pdf"
+                },
+                "zh_WW": {
+                    "name": "(en) Business Alliance with HIOKI",
+                    "description": "Business Alliance with HIOKI Business alliance between electrical measuring instrument manufacturer HIOKI and measurement and calibration solutions vendor ETAS HIOKI E.E. Corporation. which engages in electrical measuring instrument development, production, sales, and services, and ETAS K.K., which provides measurement and calibration solutions for ECU software, announce a business alliance.\n\nID 37985 // Original name: 20201207_PressRelease_ETAS-HIOKI_Busineess_alliance_final_EN.pdf"
+                },
+                "ja_WW": {
+                    "name": "(en) Business Alliance with HIOKI",
+                    "description": "Business Alliance with HIOKI Business alliance between electrical measuring instrument manufacturer HIOKI and measurement and calibration solutions vendor ETAS HIOKI E.E. Corporation. which engages in electrical measuring instrument development, production, sales, and services, and ETAS K.K., which provides measurement and calibration solutions for ECU software, announce a business alliance.\n\nID 37985 // Original name: 20201207_PressRelease_ETAS-HIOKI_Busineess_alliance_final_EN.pdf"
+                },
+                "ko_WW": {
+                    "name": "(en) Business Alliance with HIOKI",
+                    "description": "Business Alliance with HIOKI Business alliance between electrical measuring instrument manufacturer HIOKI and measurement and calibration solutions vendor ETAS HIOKI E.E. Corporation. which engages in electrical measuring instrument development, production, sales, and services, and ETAS K.K., which provides measurement and calibration solutions for ECU software, announce a business alliance.\n\nID 37985 // Original name: 20201207_PressRelease_ETAS-HIOKI_Busineess_alliance_final_EN.pdf"
+                },
+                "de_WW": {
+                    "name": "(en) Business Alliance with HIOKI",
+                    "description": "Business Alliance with HIOKI Business alliance between electrical measuring instrument manufacturer HIOKI and measurement and calibration solutions vendor ETAS HIOKI E.E. Corporation. which engages in electrical measuring instrument development, production, sales, and services, and ETAS K.K., which provides measurement and calibration solutions for ECU software, announce a business alliance.\n\nID 37985 // Original name: 20201207_PressRelease_ETAS-HIOKI_Busineess_alliance_final_EN.pdf"
+                }
+            }
+        },
+        {
+            "id": "25d61ccc-a3c4-4349-a5e9-46ff45ae3947",
+            "partitionKey": "etas",
+            "path": "/",
+            "fullPath": "/20250919-etk-tools-4.4.6-release-notes-en.pdf",
+            "totalSize": 483804,
+            "name": "20250919-etk-tools-4.4.6-release-notes-en.pdf",
+            "objectType": "FILE",
+            "templateId": "",
+            "isPublic": true,
+            "toRemove": false,
+            "status": "RELEASED_WITHOUT_SCAN",
+            "metadata": {
+                "dateCreated": 1758274345375,
+                "dateUpdated": 1758274345375,
+                "dateScanned": 0,
+                "creator": "kethellakaroline.casimirodeoliveira@etas.com",
+                "dateValidFrom": 1758240000000,
+                "folderCount": 0,
+                "fileCount": 0,
+                "version": "1",
+                "comment": "Reinhardt Mai",
+                "contentType": "application/pdf",
+                "blobUrl": "https://etasdownloadservice3.blob.core.windows.net/download-service-data/20250919-etk-tools-4.4.6-release-notes-en.pdf",
+                "thumbnailUrl": "",
+                "thumbnailContentType": "",
+                "watermark": false,
+                "disclaimer": "No Disclaimer",
+                "parentOwnerRoles": [],
+                "ownerRoles": [],
+                "parentRoles": [],
+                "roles": [],
+                "tags": [
+                    "Release Notes",
+                    "FETK",
+                    "ETK",
+                    "XETK"
+                ],
+                "userLabels": [],
+                "flexibleData": {}
+            },
+            "labels": {
+                "fr_WW": {
+                    "name": "(en) ETK Tools V4.4.6 Release Notes",
+                    "description": "ETK Tools V4.4.x\nThe ETK Tools V4.4.x installation package contains XCT which enables configuration of the XETK/FETK."
+                },
+                "en_WW": {
+                    "name": "(en) ETK Tools V4.4.6 Release Notes",
+                    "description": "ETK Tools V4.4.x\nThe ETK Tools V4.4.x installation package contains XCT which enables configuration of the XETK/FETK."
+                },
+                "zh_WW": {
+                    "name": "(en) ETK Tools V4.4.6 Release Notes",
+                    "description": "ETK Tools V4.4.x\nThe ETK Tools V4.4.x installation package contains XCT which enables configuration of the XETK/FETK."
+                },
+                "ja_WW": {
+                    "name": "(en) ETK Tools V4.4.6 Release Notes",
+                    "description": "ETK Tools V4.4.x\nThe ETK Tools V4.4.x installation package contains XCT which enables configuration of the XETK/FETK."
+                },
+                "ko_WW": {
+                    "name": "(en) ETK Tools V4.4.6 Release Notes",
+                    "description": "ETK Tools V4.4.x\nThe ETK Tools V4.4.x installation package contains XCT which enables configuration of the XETK/FETK."
+                },
+                "de_WW": {
+                    "name": "(en) ETK Tools V4.4.6 Release Notes",
+                    "description": "ETK Tools V4.4.x\nThe ETK Tools V4.4.x installation package contains XCT which enables configuration of the XETK/FETK."
+                }
+            }
+        },
+        {
+            "id": "98b246f8-e6a7-4097-8b1a-9a7dc78a24d7",
+            "partitionKey": "etas",
+            "path": "/",
+            "fullPath": "/230412_Flyer_CBS10x_EN.pdf",
+            "totalSize": 340346,
+            "name": "230412_Flyer_CBS10x_EN.pdf",
+            "objectType": "FILE",
+            "templateId": "",
+            "isPublic": true,
+            "toRemove": false,
+            "status": "RELEASED_WITHOUT_SCAN",
+            "metadata": {
+                "dateCreated": 1681257600000,
+                "dateUpdated": 1744801131094,
+                "dateScanned": 1759512965242,
+                "creator": "bartlomiej.sikora@pl.bosch.com",
+                "dateValidFrom": 1744675200000,
+                "folderCount": 0,
+                "fileCount": 0,
+                "version": "1",
+                "comment": "Axel Heizmann",
+                "contentType": "application/pdf",
+                "blobUrl": "https://etasdownloadservice3.blob.core.windows.net/download-service-data/230412_Flyer_CBS10x_EN.pdf",
+                "thumbnailUrl": "",
+                "thumbnailContentType": "",
+                "watermark": false,
+                "disclaimer": "No Disclaimer",
+                "parentOwnerRoles": [],
+                "ownerRoles": [],
+                "parentRoles": [],
+                "roles": [],
+                "tags": [
+                    "Measurement",
+                    "Brochure",
+                    "CBS10x",
+                    "White Paper",
+                    "Probes",
+                    "Flyer"
+                ],
+                "userLabels": [],
+                "flexibleData": {}
+            },
+            "labels": {
+                "fr_WW": {
+                    "name": "(en) CBS10x Flyer",
+                    "description": "CBS10x - Smart Lambda Sensor Cable At a Glance Bosch LSU 4.9 wideband lambda sensors are very easy to integrate into open-loop and closed-loop control systems The sensor can be directly connected to the cable's original Bosch connector Choose between measurements of oxygen content, -value, or the lambda sensor's pump current Proportional current or voltage output LSM 11 emulation makes it easy to replace Bosch LSM 11 switching type sensors with Bosch LSU 4.9 wideband sensors in existing installations\n\nID 19536 // 230412_Flyer_CBS10x_EN.pdf"
+                },
+                "en_WW": {
+                    "name": "(en) CBS10x Flyer",
+                    "description": "CBS10x - Smart Lambda Sensor Cable At a Glance Bosch LSU 4.9 wideband lambda sensors are very easy to integrate into open-loop and closed-loop control systems The sensor can be directly connected to the cable's original Bosch connector Choose between measurements of oxygen content, -value, or the lambda sensor's pump current Proportional current or voltage output LSM 11 emulation makes it easy to replace Bosch LSM 11 switching type sensors with Bosch LSU 4.9 wideband sensors in existing installations\n\nID 19536 // 230412_Flyer_CBS10x_EN.pdf"
+                },
+                "zh_WW": {
+                    "name": "(en) CBS10x Flyer",
+                    "description": "CBS10x - Smart Lambda Sensor Cable At a Glance Bosch LSU 4.9 wideband lambda sensors are very easy to integrate into open-loop and closed-loop control systems The sensor can be directly connected to the cable's original Bosch connector Choose between measurements of oxygen content, -value, or the lambda sensor's pump current Proportional current or voltage output LSM 11 emulation makes it easy to replace Bosch LSM 11 switching type sensors with Bosch LSU 4.9 wideband sensors in existing installations\n\nID 19536 // 230412_Flyer_CBS10x_EN.pdf"
+                },
+                "ja_WW": {
+                    "name": "(en) CBS10x Flyer",
+                    "description": "CBS10x - Smart Lambda Sensor Cable At a Glance Bosch LSU 4.9 wideband lambda sensors are very easy to integrate into open-loop and closed-loop control systems The sensor can be directly connected to the cable's original Bosch connector Choose between measurements of oxygen content, -value, or the lambda sensor's pump current Proportional current or voltage output LSM 11 emulation makes it easy to replace Bosch LSM 11 switching type sensors with Bosch LSU 4.9 wideband sensors in existing installations\n\nID 19536 // 230412_Flyer_CBS10x_EN.pdf"
+                },
+                "ko_WW": {
+                    "name": "(en) CBS10x Flyer",
+                    "description": "CBS10x - Smart Lambda Sensor Cable At a Glance Bosch LSU 4.9 wideband lambda sensors are very easy to integrate into open-loop and closed-loop control systems The sensor can be directly connected to the cable's original Bosch connector Choose between measurements of oxygen content, -value, or the lambda sensor's pump current Proportional current or voltage output LSM 11 emulation makes it easy to replace Bosch LSM 11 switching type sensors with Bosch LSU 4.9 wideband sensors in existing installations\n\nID 19536 // 230412_Flyer_CBS10x_EN.pdf"
+                },
+                "de_WW": {
+                    "name": "(en) CBS10x Flyer",
+                    "description": "CBS10x - Smart Lambda Sensor Cable At a Glance Bosch LSU 4.9 wideband lambda sensors are very easy to integrate into open-loop and closed-loop control systems The sensor can be directly connected to the cable's original Bosch connector Choose between measurements of oxygen content, -value, or the lambda sensor's pump current Proportional current or voltage output LSM 11 emulation makes it easy to replace Bosch LSM 11 switching type sensors with Bosch LSU 4.9 wideband sensors in existing installations\n\nID 19536 // 230412_Flyer_CBS10x_EN.pdf"
+                }
+            }
+        },
+        {
+            "id": "7694c106-fd85-4fd2-b6a8-2ed8b6f384de",
+            "partitionKey": "etas",
+            "path": "/",
+            "fullPath": "/250513_ETAS_Flyer_RTA_CAR_en.pdf",
+            "totalSize": 222670,
+            "name": "250513_ETAS_Flyer_RTA_CAR_en.pdf",
+            "objectType": "FILE",
+            "templateId": "",
+            "isPublic": true,
+            "toRemove": false,
+            "status": "RELEASED_WITHOUT_SCAN",
+            "metadata": {
+                "dateCreated": 1753857661041,
+                "dateUpdated": 1753857661042,
+                "dateScanned": 1759512965242,
+                "creator": "kethellakaroline.casimirodeoliveira@etas.com",
+                "dateValidFrom": 1753833600000,
+                "folderCount": 0,
+                "fileCount": 0,
+                "version": "2",
+                "comment": "Gavin Wooler",
+                "contentType": "application/pdf",
+                "blobUrl": "https://etasdownloadservice3.blob.core.windows.net/download-service-data/250513_ETAS_Flyer_RTA_CAR_en.pdf",
+                "thumbnailUrl": "",
+                "thumbnailContentType": "",
+                "watermark": false,
+                "disclaimer": "No Disclaimer",
+                "parentOwnerRoles": [],
+                "ownerRoles": [],
+                "parentRoles": [],
+                "roles": [],
+                "tags": [
+                    "Brochure",
+                    "RTA-CAR",
+                    "RTA CAR",
+                    "White Paper",
+                    "Flyer"
+                ],
+                "userLabels": [],
+                "flexibleData": {}
+            },
+            "labels": {
+                "fr_WW": {
+                    "name": "(en) RTA-CAR Flyer",
+                    "description": "(en) RTA-CAR Flyer"
+                },
+                "en_WW": {
+                    "name": "(en) RTA-CAR Flyer",
+                    "description": "(en) RTA-CAR Flyer"
+                },
+                "zh_WW": {
+                    "name": "(en) RTA-CAR Flyer",
+                    "description": "(en) RTA-CAR Flyer"
+                },
+                "ja_WW": {
+                    "name": "(en) RTA-CAR Flyer",
+                    "description": "(en) RTA-CAR Flyer"
+                },
+                "ko_WW": {
+                    "name": "(en) RTA-CAR Flyer",
+                    "description": "(en) RTA-CAR Flyer"
+                },
+                "de_WW": {
+                    "name": "(en) RTA-CAR Flyer",
+                    "description": "(en) RTA-CAR Flyer"
+                }
+            }
+        },
+        {
+            "id": "1dc79f0a-29f5-478f-9f32-fb1a46c7d665",
+            "partitionKey": "etas",
+            "path": "/",
+            "fullPath": "/AC800MM1-DS_SAV_R02_ml_F-00K-800_069.pdf",
+            "totalSize": 1800455,
+            "name": "AC800MM1-DS_SAV_R02_ml_F-00K-800_069.pdf",
+            "objectType": "FILE",
+            "templateId": "",
+            "isPublic": true,
+            "toRemove": false,
+            "status": "RELEASED_WITHOUT_SCAN",
+            "metadata": {
+                "dateCreated": 1568764800000,
+                "dateUpdated": 1745394571040,
+                "dateScanned": 1759512965242,
+                "creator": "bartlomiej.sikora@pl.bosch.com",
+                "dateValidFrom": 1744675200000,
+                "folderCount": 0,
+                "fileCount": 0,
+                "version": "1",
+                "comment": "Arkadius Zuzel",
+                "contentType": "application/pdf",
+                "blobUrl": "https://etasdownloadservice3.blob.core.windows.net/download-service-data/AC800MM1-DS_SAV_R02_ml_F-00K-800_069.pdf",
+                "thumbnailUrl": "",
+                "thumbnailContentType": "",
+                "watermark": false,
+                "disclaimer": "No Disclaimer",
+                "parentOwnerRoles": [],
+                "ownerRoles": [],
+                "parentRoles": [],
+                "roles": [],
+                "tags": [
+                    "Technical",
+                    "Documentation",
+                    "ES800",
+                    "Manual",
+                    "ES820"
+                ],
+                "userLabels": [],
+                "flexibleData": {}
+            },
+            "labels": {
+                "fr_WW": {
+                    "name": "(int) AC800MM1-DS Safety Advice",
+                    "description": "(int) AC800MM1-DS Safety Advice\n\nID 35122 // Original name: AC800MM1-DS_SAV_R02_ml_F-00K-800_069.pdf"
+                },
+                "en_WW": {
+                    "name": "(int) AC800MM1-DS Safety Advice",
+                    "description": "(int) AC800MM1-DS Safety Advice\n\nID 35122 // Original name: AC800MM1-DS_SAV_R02_ml_F-00K-800_069.pdf"
+                },
+                "zh_WW": {
+                    "name": "(int) AC800MM1-DS Safety Advice",
+                    "description": "(int) AC800MM1-DS Safety Advice\n\nID 35122 // Original name: AC800MM1-DS_SAV_R02_ml_F-00K-800_069.pdf"
+                },
+                "ja_WW": {
+                    "name": "(int) AC800MM1-DS Safety Advice",
+                    "description": "(int) AC800MM1-DS Safety Advice\n\nID 35122 // Original name: AC800MM1-DS_SAV_R02_ml_F-00K-800_069.pdf"
+                },
+                "ko_WW": {
+                    "name": "(int) AC800MM1-DS Safety Advice",
+                    "description": "(int) AC800MM1-DS Safety Advice\n\nID 35122 // Original name: AC800MM1-DS_SAV_R02_ml_F-00K-800_069.pdf"
+                },
+                "de_WW": {
+                    "name": "(int) AC800MM1-DS Safety Advice",
+                    "description": "(int) AC800MM1-DS Safety Advice\n\nID 35122 // Original name: AC800MM1-DS_SAV_R02_ml_F-00K-800_069.pdf"
+                }
+            }
+        },
+        {
+            "id": "ff18c185-b79f-4d2b-ab91-6a74e9018f55",
+            "partitionKey": "etas",
+            "path": "/",
+            "fullPath": "/AC800MM1-DS_UG_R01_EN.pdf",
+            "totalSize": 910976,
+            "name": "AC800MM1-DS_UG_R01_EN.pdf",
+            "objectType": "FILE",
+            "templateId": "",
+            "isPublic": true,
+            "toRemove": false,
+            "status": "RELEASED_WITHOUT_SCAN",
+            "metadata": {
+                "dateCreated": 1568764800000,
+                "dateUpdated": 1744872897203,
+                "dateScanned": 1759512965242,
+                "creator": "bartlomiej.sikora@pl.bosch.com",
+                "dateValidFrom": 1744675200000,
+                "folderCount": 0,
+                "fileCount": 0,
+                "version": "1",
+                "comment": "Arkadius Zuzel",
+                "contentType": "application/pdf",
+                "blobUrl": "https://etasdownloadservice3.blob.core.windows.net/download-service-data/AC800MM1-DS_UG_R01_EN.pdf",
+                "thumbnailUrl": "",
+                "thumbnailContentType": "",
+                "watermark": false,
+                "disclaimer": "No Disclaimer",
+                "parentOwnerRoles": [],
+                "ownerRoles": [],
+                "parentRoles": [],
+                "roles": [],
+                "tags": [
+                    "User's Guide",
+                    "Technical",
+                    "Documentation",
+                    "ES800",
+                    "Manual",
+                    "ES820"
+                ],
+                "userLabels": [],
+                "flexibleData": {}
+            },
+            "labels": {
+                "fr_WW": {
+                    "name": "(en) AC800MM1-DS User's Guide",
+                    "description": "(en) AC800MM1-DS User's Guide\n\nID 35124 // AC800MM1-DS_UG_R01_EN.pdf"
+                },
+                "en_WW": {
+                    "name": "(en) AC800MM1-DS User's Guide",
+                    "description": "(en) AC800MM1-DS User's Guide\n\nID 35124 // AC800MM1-DS_UG_R01_EN.pdf"
+                },
+                "zh_WW": {
+                    "name": "(en) AC800MM1-DS User's Guide",
+                    "description": "(en) AC800MM1-DS User's Guide\n\nID 35124 // AC800MM1-DS_UG_R01_EN.pdf"
+                },
+                "ja_WW": {
+                    "name": "(en) AC800MM1-DS User's Guide",
+                    "description": "(en) AC800MM1-DS User's Guide\n\nID 35124 // AC800MM1-DS_UG_R01_EN.pdf"
+                },
+                "ko_WW": {
+                    "name": "(en) AC800MM1-DS User's Guide",
+                    "description": "(en) AC800MM1-DS User's Guide\n\nID 35124 // AC800MM1-DS_UG_R01_EN.pdf"
+                },
+                "de_WW": {
+                    "name": "(en) AC800MM1-DS User's Guide",
+                    "description": "(en) AC800MM1-DS User's Guide\n\nID 35124 // AC800MM1-DS_UG_R01_EN.pdf"
+                }
+            }
+        },
+        {
+            "id": "55a07191-000f-4a10-aa35-949c0d0b2d48",
+            "partitionKey": "etas",
+            "path": "/",
+            "fullPath": "/ASAP2-Description-of-multi-dimensional-Measurement-Arrays_EN_10-2020.pdf",
+            "totalSize": 78985,
+            "name": "ASAP2-Description-of-multi-dimensional-Measurement-Arrays_EN_10-2020.pdf",
+            "objectType": "FILE",
+            "templateId": "",
+            "isPublic": true,
+            "toRemove": false,
+            "status": "RELEASED_WITHOUT_SCAN",
+            "metadata": {
+                "dateCreated": 1604620800000,
+                "dateUpdated": 1744709766303,
+                "dateScanned": 1759512965242,
+                "creator": "bartlomiej.sikora@pl.bosch.com",
+                "dateValidFrom": 1744675200000,
+                "folderCount": 0,
+                "fileCount": 0,
+                "version": "1",
+                "comment": "Thilo Wenzel",
+                "contentType": "application/pdf",
+                "blobUrl": "https://etasdownloadservice3.blob.core.windows.net/download-service-data/ASAP2-Description-of-multi-dimensional-Measurement-Arrays_EN_10-2020.pdf",
+                "thumbnailUrl": "",
+                "thumbnailContentType": "",
+                "watermark": false,
+                "disclaimer": "No Disclaimer",
+                "parentOwnerRoles": [],
+                "ownerRoles": [],
+                "parentRoles": [],
+                "roles": [],
+                "tags": [
+                    "Technical",
+                    "Documentation",
+                    "Manual"
+                ],
+                "userLabels": [],
+                "flexibleData": {}
+            },
+            "labels": {
+                "fr_WW": {
+                    "name": "(en) ASAP2 Description of multi-dimensional Measurement Arrays",
+                    "description": "(en) ASAP2 Description of multi-dimensional Measurement Arrays"
+                },
+                "en_WW": {
+                    "name": "(en) ASAP2 Description of multi-dimensional Measurement Arrays",
+                    "description": "(en) ASAP2 Description of multi-dimensional Measurement Arrays"
+                },
+                "zh_WW": {
+                    "name": "(en) ASAP2 Description of multi-dimensional Measurement Arrays",
+                    "description": "(en) ASAP2 Description of multi-dimensional Measurement Arrays"
+                },
+                "ja_WW": {
+                    "name": "(en) ASAP2 Description of multi-dimensional Measurement Arrays",
+                    "description": "(en) ASAP2 Description of multi-dimensional Measurement Arrays"
+                },
+                "ko_WW": {
+                    "name": "(en) ASAP2 Description of multi-dimensional Measurement Arrays",
+                    "description": "(en) ASAP2 Description of multi-dimensional Measurement Arrays"
+                },
+                "de_WW": {
+                    "name": "(en) ASAP2 Description of multi-dimensional Measurement Arrays",
+                    "description": "(en) ASAP2 Description of multi-dimensional Measurement Arrays"
+                }
+            }
+        },
+        {
+            "id": "9e150858-4c0b-4313-844b-daae1e956372",
+            "partitionKey": "etas",
+            "path": "/",
+            "fullPath": "/ASCET-621_HOTFIX18.zip",
+            "totalSize": 26520541,
+            "name": "ASCET-621_HOTFIX18.zip",
+            "objectType": "FILE",
+            "templateId": "",
+            "isPublic": true,
+            "toRemove": false,
+            "status": "RELEASED_WITHOUT_SCAN",
+            "metadata": {
+                "dateCreated": 1539129600000,
+                "dateUpdated": 1746019396791,
+                "dateScanned": 1759512965242,
+                "creator": "bartlomiej.sikora@pl.bosch.com",
+                "dateValidFrom": 1744675200000,
+                "folderCount": 0,
+                "fileCount": 0,
+                "version": "1",
+                "comment": "Werner Sandmann",
+                "contentType": "application/zip",
+                "blobUrl": "https://etasdownloadservice3.blob.core.windows.net/download-service-data/ASCET-621_HOTFIX18.zip",
+                "thumbnailUrl": "",
+                "thumbnailContentType": "",
+                "watermark": false,
+                "disclaimer": "No Disclaimer",
+                "parentOwnerRoles": [],
+                "ownerRoles": [],
+                "parentRoles": [],
+                "roles": [],
+                "tags": [
+                    "V6.2",
+                    "ASCET",
+                    "Software"
+                ],
+                "userLabels": [],
+                "flexibleData": {}
+            },
+            "labels": {
+                "fr_WW": {
+                    "name": "(en) ASCET V6.2.1 Hotfix 18",
+                    "description": "ASCET V6.2.1 Hotfix 18 This hotfix contains the most current bug fixes for ASCET V6.2.1. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "en_WW": {
+                    "name": "(en) ASCET V6.2.1 Hotfix 18",
+                    "description": "ASCET V6.2.1 Hotfix 18 This hotfix contains the most current bug fixes for ASCET V6.2.1. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "zh_WW": {
+                    "name": "(en) ASCET V6.2.1 Hotfix 18",
+                    "description": "ASCET V6.2.1 Hotfix 18 This hotfix contains the most current bug fixes for ASCET V6.2.1. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "ja_WW": {
+                    "name": "(en) ASCET V6.2.1 Hotfix 18",
+                    "description": "ASCET V6.2.1 Hotfix 18 This hotfix contains the most current bug fixes for ASCET V6.2.1. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "ko_WW": {
+                    "name": "(en) ASCET V6.2.1 Hotfix 18",
+                    "description": "ASCET V6.2.1 Hotfix 18 This hotfix contains the most current bug fixes for ASCET V6.2.1. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "de_WW": {
+                    "name": "(en) ASCET V6.2.1 Hotfix 18",
+                    "description": "ASCET V6.2.1 Hotfix 18 This hotfix contains the most current bug fixes for ASCET V6.2.1. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                }
+            }
+        },
+        {
+            "id": "1208012c-2f52-4bc5-9e34-f5a66b84c274",
+            "partitionKey": "etas",
+            "path": "/",
+            "fullPath": "/ASCET-DIFF-V6.4.6-Hotfix-1-OSS-Attributions.pdf",
+            "totalSize": 1176114,
+            "name": "ASCET-DIFF-V6.4.6-Hotfix-1-OSS-Attributions.pdf",
+            "objectType": "FILE",
+            "templateId": "",
+            "isPublic": true,
+            "toRemove": false,
+            "status": "RELEASED_WITHOUT_SCAN",
+            "metadata": {
+                "dateCreated": 1663113600000,
+                "dateUpdated": 1744709524306,
+                "dateScanned": 1759512965242,
+                "creator": "bartlomiej.sikora@pl.bosch.com",
+                "dateValidFrom": 1744675200000,
+                "folderCount": 0,
+                "fileCount": 0,
+                "version": "1",
+                "comment": "Werner Sandmann",
+                "contentType": "application/pdf",
+                "blobUrl": "https://etasdownloadservice3.blob.core.windows.net/download-service-data/ASCET-DIFF-V6.4.6-Hotfix-1-OSS-Attributions.pdf",
+                "thumbnailUrl": "",
+                "thumbnailContentType": "",
+                "watermark": false,
+                "disclaimer": "No Disclaimer",
+                "parentOwnerRoles": [],
+                "ownerRoles": [],
+                "parentRoles": [],
+                "roles": [],
+                "tags": [
+                    "Technical",
+                    "Documentation",
+                    "Manual",
+                    "ASCET"
+                ],
+                "userLabels": [],
+                "flexibleData": {}
+            },
+            "labels": {
+                "fr_WW": {
+                    "name": "(en) ASCET-DIFF V6.4.6 Hotfix 1 OSS Attributions",
+                    "description": "Open Source Software Attributions for ASCET-DIFF 6.4.6 HF1"
+                },
+                "en_WW": {
+                    "name": "(en) ASCET-DIFF V6.4.6 Hotfix 1 OSS Attributions",
+                    "description": "Open Source Software Attributions for ASCET-DIFF 6.4.6 HF1"
+                },
+                "zh_WW": {
+                    "name": "(en) ASCET-DIFF V6.4.6 Hotfix 1 OSS Attributions",
+                    "description": "Open Source Software Attributions for ASCET-DIFF 6.4.6 HF1"
+                },
+                "ja_WW": {
+                    "name": "(en) ASCET-DIFF V6.4.6 Hotfix 1 OSS Attributions",
+                    "description": "Open Source Software Attributions for ASCET-DIFF 6.4.6 HF1"
+                },
+                "ko_WW": {
+                    "name": "(en) ASCET-DIFF V6.4.6 Hotfix 1 OSS Attributions",
+                    "description": "Open Source Software Attributions for ASCET-DIFF 6.4.6 HF1"
+                },
+                "de_WW": {
+                    "name": "(en) ASCET-DIFF V6.4.6 Hotfix 1 OSS Attributions",
+                    "description": "(en) ASCET-DIFF V6.4.6 Hotfix 1 OSS Attributions"
+                }
+            }
+        },
+        {
+            "id": "dc600b85-a5e2-4664-a984-9d0d0f4d0acb",
+            "partitionKey": "etas",
+            "path": "/",
+            "fullPath": "/ASCET-DIFF_630_HOTFIX1.zip",
+            "totalSize": 182121832,
+            "name": "ASCET-DIFF_630_HOTFIX1.zip",
+            "objectType": "FILE",
+            "templateId": "",
+            "isPublic": true,
+            "toRemove": false,
+            "status": "RELEASED_WITHOUT_SCAN",
+            "metadata": {
+                "dateCreated": 1430870400000,
+                "dateUpdated": 1744709539312,
+                "dateScanned": 1759512965242,
+                "creator": "bartlomiej.sikora@pl.bosch.com",
+                "dateValidFrom": 1744675200000,
+                "folderCount": 0,
+                "fileCount": 0,
+                "version": "1",
+                "comment": "Werner Sandmann",
+                "contentType": "application/zip",
+                "blobUrl": "https://etasdownloadservice3.blob.core.windows.net/download-service-data/ASCET-DIFF_630_HOTFIX1.zip",
+                "thumbnailUrl": "",
+                "thumbnailContentType": "",
+                "watermark": false,
+                "disclaimer": "No Disclaimer",
+                "parentOwnerRoles": [],
+                "ownerRoles": [],
+                "parentRoles": [],
+                "roles": [],
+                "tags": [
+                    "ASCET",
+                    "Software"
+                ],
+                "userLabels": [],
+                "flexibleData": {}
+            },
+            "labels": {
+                "fr_WW": {
+                    "name": "(en) ASCET-DIFF V6.3.0 Hotfix 1",
+                    "description": "ASCET-DIFF V6.3.0 Hotfix 1 This hotfix contains the most current bug fixes for ASCET-DIFF V6.3.0. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "en_WW": {
+                    "name": "(en) ASCET-DIFF V6.3.0 Hotfix 1",
+                    "description": "ASCET-DIFF V6.3.0 Hotfix 1 This hotfix contains the most current bug fixes for ASCET-DIFF V6.3.0. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "zh_WW": {
+                    "name": "(en) ASCET-DIFF V6.3.0 Hotfix 1",
+                    "description": "ASCET-DIFF V6.3.0 Hotfix 1 This hotfix contains the most current bug fixes for ASCET-DIFF V6.3.0. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "ja_WW": {
+                    "name": "(en) ASCET-DIFF V6.3.0 Hotfix 1",
+                    "description": "ASCET-DIFF V6.3.0 Hotfix 1 This hotfix contains the most current bug fixes for ASCET-DIFF V6.3.0. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "ko_WW": {
+                    "name": "(en) ASCET-DIFF V6.3.0 Hotfix 1",
+                    "description": "ASCET-DIFF V6.3.0 Hotfix 1 This hotfix contains the most current bug fixes for ASCET-DIFF V6.3.0. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "de_WW": {
+                    "name": "(en) ASCET-DIFF V6.3.0 Hotfix 1",
+                    "description": "ASCET-DIFF V6.3.0 Hotfix 1 This hotfix contains the most current bug fixes for ASCET-DIFF V6.3.0. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                }
+            }
+        },
+        {
+            "id": "abf1784f-2312-4ce2-8c5f-2ade73f47c92",
+            "partitionKey": "etas",
+            "path": "/",
+            "fullPath": "/ASCET-DIFF_643_HOTFIX1.zip",
+            "totalSize": 383305612,
+            "name": "ASCET-DIFF_643_HOTFIX1.zip",
+            "objectType": "FILE",
+            "templateId": "",
+            "isPublic": true,
+            "toRemove": false,
+            "status": "RELEASED_WITHOUT_SCAN",
+            "metadata": {
+                "dateCreated": 1542153600000,
+                "dateUpdated": 1744709538279,
+                "dateScanned": 1759512965242,
+                "creator": "bartlomiej.sikora@pl.bosch.com",
+                "dateValidFrom": 1744675200000,
+                "folderCount": 0,
+                "fileCount": 0,
+                "version": "1",
+                "comment": "Werner Sandmann",
+                "contentType": "application/zip",
+                "blobUrl": "https://etasdownloadservice3.blob.core.windows.net/download-service-data/ASCET-DIFF_643_HOTFIX1.zip",
+                "thumbnailUrl": "",
+                "thumbnailContentType": "",
+                "watermark": false,
+                "disclaimer": "No Disclaimer",
+                "parentOwnerRoles": [],
+                "ownerRoles": [],
+                "parentRoles": [],
+                "roles": [],
+                "tags": [
+                    "V6.4",
+                    "ASCET",
+                    "Software"
+                ],
+                "userLabels": [],
+                "flexibleData": {}
+            },
+            "labels": {
+                "fr_WW": {
+                    "name": "(en) ASCET-DIFF V6.4.3 Hotfix 1",
+                    "description": "ASCET-DIFF V6.4.3 Hotfix 1 This hotfix contains the most current bug fixes for ASCET-DIFF V6.4.3. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "en_WW": {
+                    "name": "(en) ASCET-DIFF V6.4.3 Hotfix 1",
+                    "description": "ASCET-DIFF V6.4.3 Hotfix 1 This hotfix contains the most current bug fixes for ASCET-DIFF V6.4.3. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "zh_WW": {
+                    "name": "(en) ASCET-DIFF V6.4.3 Hotfix 1",
+                    "description": "ASCET-DIFF V6.4.3 Hotfix 1 This hotfix contains the most current bug fixes for ASCET-DIFF V6.4.3. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "ja_WW": {
+                    "name": "(en) ASCET-DIFF V6.4.3 Hotfix 1",
+                    "description": "ASCET-DIFF V6.4.3 Hotfix 1 This hotfix contains the most current bug fixes for ASCET-DIFF V6.4.3. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "ko_WW": {
+                    "name": "(en) ASCET-DIFF V6.4.3 Hotfix 1",
+                    "description": "ASCET-DIFF V6.4.3 Hotfix 1 This hotfix contains the most current bug fixes for ASCET-DIFF V6.4.3. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "de_WW": {
+                    "name": "(en) ASCET-DIFF V6.4.3 Hotfix 1",
+                    "description": "ASCET-DIFF V6.4.3 Hotfix 1 This hotfix contains the most current bug fixes for ASCET-DIFF V6.4.3. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                }
+            }
+        },
+        {
+            "id": "8c019add-3fe0-46eb-be4c-75501f3bd650",
+            "partitionKey": "etas",
+            "path": "/",
+            "fullPath": "/ASCET-DIFF_V6.4_OSS_Attributions.pdf",
+            "totalSize": 415438,
+            "name": "ASCET-DIFF_V6.4_OSS_Attributions.pdf",
+            "objectType": "FILE",
+            "templateId": "",
+            "isPublic": true,
+            "toRemove": false,
+            "status": "RELEASED_WITHOUT_SCAN",
+            "metadata": {
+                "dateCreated": 1487203200000,
+                "dateUpdated": 1744709538684,
+                "dateScanned": 1759512965242,
+                "creator": "bartlomiej.sikora@pl.bosch.com",
+                "dateValidFrom": 1744675200000,
+                "folderCount": 0,
+                "fileCount": 0,
+                "version": "1",
+                "comment": "Abhik Dey",
+                "contentType": "application/pdf",
+                "blobUrl": "https://etasdownloadservice3.blob.core.windows.net/download-service-data/ASCET-DIFF_V6.4_OSS_Attributions.pdf",
+                "thumbnailUrl": "",
+                "thumbnailContentType": "",
+                "watermark": false,
+                "disclaimer": "No Disclaimer",
+                "parentOwnerRoles": [],
+                "ownerRoles": [],
+                "parentRoles": [],
+                "roles": [],
+                "tags": [
+                    "ASCET-DIFF",
+                    "Technical",
+                    "Documentation",
+                    "Manual",
+                    "ASCET"
+                ],
+                "userLabels": [],
+                "flexibleData": {}
+            },
+            "labels": {
+                "fr_WW": {
+                    "name": "(en) ASCET-DIFF V6.4.2 OSS Attributions",
+                    "description": "(en) ASCET-DIFF V6.4.2 OSS Attributions"
+                },
+                "en_WW": {
+                    "name": "(en) ASCET-DIFF V6.4.2 OSS Attributions",
+                    "description": "(en) ASCET-DIFF V6.4.2 OSS Attributions"
+                },
+                "zh_WW": {
+                    "name": "(en) ASCET-DIFF V6.4.2 OSS Attributions",
+                    "description": "(en) ASCET-DIFF V6.4.2 OSS Attributions"
+                },
+                "ja_WW": {
+                    "name": "(en) ASCET-DIFF V6.4.2 OSS Attributions",
+                    "description": "(en) ASCET-DIFF V6.4.2 OSS Attributions"
+                },
+                "ko_WW": {
+                    "name": "(en) ASCET-DIFF V6.4.2 OSS Attributions",
+                    "description": "(en) ASCET-DIFF V6.4.2 OSS Attributions"
+                },
+                "de_WW": {
+                    "name": "(en) ASCET-DIFF V6.4.2 OSS Attributions",
+                    "description": "(en) ASCET-DIFF V6.4.2 OSS Attributions"
+                }
+            }
+        },
+        {
+            "id": "89589b2c-95b7-4e2a-bb1e-a2f5e0297967",
+            "partitionKey": "etas",
+            "path": "/",
+            "fullPath": "/ASCET-DIFF_V6_4_Installation_Guide_EN.pdf",
+            "totalSize": 1999474,
+            "name": "ASCET-DIFF_V6_4_Installation_Guide_EN.pdf",
+            "objectType": "FILE",
+            "templateId": "",
+            "isPublic": true,
+            "toRemove": false,
+            "status": "RELEASED_WITHOUT_SCAN",
+            "metadata": {
+                "dateCreated": 1471910400000,
+                "dateUpdated": 1744709539109,
+                "dateScanned": 1759512965242,
+                "creator": "bartlomiej.sikora@pl.bosch.com",
+                "dateValidFrom": 1744675200000,
+                "folderCount": 0,
+                "fileCount": 0,
+                "version": "1",
+                "comment": "Abhik Dey",
+                "contentType": "application/pdf",
+                "blobUrl": "https://etasdownloadservice3.blob.core.windows.net/download-service-data/ASCET-DIFF_V6_4_Installation_Guide_EN.pdf",
+                "thumbnailUrl": "",
+                "thumbnailContentType": "",
+                "watermark": false,
+                "disclaimer": "No Disclaimer",
+                "parentOwnerRoles": [],
+                "ownerRoles": [],
+                "parentRoles": [],
+                "roles": [],
+                "tags": [
+                    "Technical",
+                    "Documentation",
+                    "Manual",
+                    "ASCET"
+                ],
+                "userLabels": [],
+                "flexibleData": {}
+            },
+            "labels": {
+                "fr_WW": {
+                    "name": "(en) ASCET-DIFF V6.4 Installation Guide",
+                    "description": "(en) ASCET-DIFF V6.4 Installation Guide"
+                },
+                "en_WW": {
+                    "name": "(en) ASCET-DIFF V6.4 Installation Guide",
+                    "description": "(en) ASCET-DIFF V6.4 Installation Guide"
+                },
+                "zh_WW": {
+                    "name": "(en) ASCET-DIFF V6.4 Installation Guide",
+                    "description": "(en) ASCET-DIFF V6.4 Installation Guide"
+                },
+                "ja_WW": {
+                    "name": "(en) ASCET-DIFF V6.4 Installation Guide",
+                    "description": "(en) ASCET-DIFF V6.4 Installation Guide"
+                },
+                "ko_WW": {
+                    "name": "(en) ASCET-DIFF V6.4 Installation Guide",
+                    "description": "(en) ASCET-DIFF V6.4 Installation Guide"
+                },
+                "de_WW": {
+                    "name": "(en) ASCET-DIFF V6.4 Installationsanleitung",
+                    "description": "(en) ASCET-DIFF V6.4 Installationsanleitung"
+                }
+            }
+        },
+        {
+            "id": "1bbd1055-f3a4-4eab-ab26-6217627532b5",
+            "partitionKey": "etas",
+            "path": "/",
+            "fullPath": "/ASCET-RP_614_HOTFIX3.zip",
+            "totalSize": 196553762,
+            "name": "ASCET-RP_614_HOTFIX3.zip",
+            "objectType": "FILE",
+            "templateId": "",
+            "isPublic": true,
+            "toRemove": false,
+            "status": "RELEASED_WITHOUT_SCAN",
+            "metadata": {
+                "dateCreated": 1400630400000,
+                "dateUpdated": 1744709544462,
+                "dateScanned": 1759512965242,
+                "creator": "bartlomiej.sikora@pl.bosch.com",
+                "dateValidFrom": 1744675200000,
+                "folderCount": 0,
+                "fileCount": 0,
+                "version": "1",
+                "comment": "Werner Sandmann",
+                "contentType": "application/zip",
+                "blobUrl": "https://etasdownloadservice3.blob.core.windows.net/download-service-data/ASCET-RP_614_HOTFIX3.zip",
+                "thumbnailUrl": "",
+                "thumbnailContentType": "",
+                "watermark": false,
+                "disclaimer": "No Disclaimer",
+                "parentOwnerRoles": [],
+                "ownerRoles": [],
+                "parentRoles": [],
+                "roles": [],
+                "tags": [
+                    "ASCET",
+                    "Software"
+                ],
+                "userLabels": [],
+                "flexibleData": {}
+            },
+            "labels": {
+                "fr_WW": {
+                    "name": "(en) ASCET-RP V6.1.4 Hotfix 3",
+                    "description": "ASCET-RP V6.1.4 Hotfix 3 This hotfix contains the most current bug fixes for ASCET-RP V6.1.4. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "en_WW": {
+                    "name": "(en) ASCET-RP V6.1.4 Hotfix 3",
+                    "description": "ASCET-RP V6.1.4 Hotfix 3 This hotfix contains the most current bug fixes for ASCET-RP V6.1.4. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "zh_WW": {
+                    "name": "(en) ASCET-RP V6.1.4 Hotfix 3",
+                    "description": "ASCET-RP V6.1.4 Hotfix 3 This hotfix contains the most current bug fixes for ASCET-RP V6.1.4. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "ja_WW": {
+                    "name": "(en) ASCET-RP V6.1.4 Hotfix 3",
+                    "description": "ASCET-RP V6.1.4 Hotfix 3 This hotfix contains the most current bug fixes for ASCET-RP V6.1.4. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "ko_WW": {
+                    "name": "(en) ASCET-RP V6.1.4 Hotfix 3",
+                    "description": "ASCET-RP V6.1.4 Hotfix 3 This hotfix contains the most current bug fixes for ASCET-RP V6.1.4. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "de_WW": {
+                    "name": "(en) ASCET-RP V6.1.4 Hotfix 3",
+                    "description": "ASCET-RP V6.1.4 Hotfix 3 This hotfix contains the most current bug fixes for ASCET-RP V6.1.4. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                }
+            }
+        },
+        {
+            "id": "192965a9-9e8f-43b8-ac74-83eaac29b21f",
+            "partitionKey": "etas",
+            "path": "/",
+            "fullPath": "/ASCET-RP_614_HOTFIX4.zip",
+            "totalSize": 196751360,
+            "name": "ASCET-RP_614_HOTFIX4.zip",
+            "objectType": "FILE",
+            "templateId": "",
+            "isPublic": true,
+            "toRemove": false,
+            "status": "RELEASED_WITHOUT_SCAN",
+            "metadata": {
+                "dateCreated": 1415750400000,
+                "dateUpdated": 1745394721952,
+                "dateScanned": 1759512965242,
+                "creator": "bartlomiej.sikora@pl.bosch.com",
+                "dateValidFrom": 1744675200000,
+                "folderCount": 0,
+                "fileCount": 0,
+                "version": "1",
+                "comment": "Werner Sandmann",
+                "contentType": "application/zip",
+                "blobUrl": "https://etasdownloadservice3.blob.core.windows.net/download-service-data/ASCET-RP_614_HOTFIX4.zip",
+                "thumbnailUrl": "",
+                "thumbnailContentType": "",
+                "watermark": false,
+                "disclaimer": "No Disclaimer",
+                "parentOwnerRoles": [],
+                "ownerRoles": [],
+                "parentRoles": [],
+                "roles": [],
+                "tags": [
+                    "ASCET-RP",
+                    "ASCET V6.1",
+                    "ASCET",
+                    "Software"
+                ],
+                "userLabels": [],
+                "flexibleData": {}
+            },
+            "labels": {
+                "fr_WW": {
+                    "name": "(int) ASCET-RP V6.1.4 Hotfix 4",
+                    "description": "(int) ASCET-RP V6.1.4 Hotfix 4\n\nID 20668 // Original name: ASCET-RP_614_HOTFIX4.zip"
+                },
+                "en_WW": {
+                    "name": "(int) ASCET-RP V6.1.4 Hotfix 4",
+                    "description": "(int) ASCET-RP V6.1.4 Hotfix 4\n\nID 20668 // Original name: ASCET-RP_614_HOTFIX4.zip"
+                },
+                "zh_WW": {
+                    "name": "(int) ASCET-RP V6.1.4 Hotfix 4",
+                    "description": "(int) ASCET-RP V6.1.4 Hotfix 4\n\nID 20668 // Original name: ASCET-RP_614_HOTFIX4.zip"
+                },
+                "ja_WW": {
+                    "name": "(int) ASCET-RP V6.1.4 Hotfix 4",
+                    "description": "(int) ASCET-RP V6.1.4 Hotfix 4\n\nID 20668 // Original name: ASCET-RP_614_HOTFIX4.zip"
+                },
+                "ko_WW": {
+                    "name": "(int) ASCET-RP V6.1.4 Hotfix 4",
+                    "description": "(int) ASCET-RP V6.1.4 Hotfix 4\n\nID 20668 // Original name: ASCET-RP_614_HOTFIX4.zip"
+                },
+                "de_WW": {
+                    "name": "(int) ASCET-RP V6.1.4 Hotfix 4",
+                    "description": "(int) ASCET-RP V6.1.4 Hotfix 4\n\nID 20668 // Original name: ASCET-RP_614_HOTFIX4.zip"
+                }
+            }
+        },
+        {
+            "id": "0730d69f-006c-4bbf-9bda-5074ee2001f9",
+            "partitionKey": "etas",
+            "path": "/",
+            "fullPath": "/ASCET-RP_621_HOTFIX6.zip",
+            "totalSize": 199413268,
+            "name": "ASCET-RP_621_HOTFIX6.zip",
+            "objectType": "FILE",
+            "templateId": "",
+            "isPublic": true,
+            "toRemove": false,
+            "status": "RELEASED_WITHOUT_SCAN",
+            "metadata": {
+                "dateCreated": 1464652800000,
+                "dateUpdated": 1745394878470,
+                "dateScanned": 1759512965242,
+                "creator": "bartlomiej.sikora@pl.bosch.com",
+                "dateValidFrom": 1744675200000,
+                "folderCount": 0,
+                "fileCount": 0,
+                "version": "1",
+                "comment": "Werner Sandmann",
+                "contentType": "application/zip",
+                "blobUrl": "https://etasdownloadservice3.blob.core.windows.net/download-service-data/ASCET-RP_621_HOTFIX6.zip",
+                "thumbnailUrl": "",
+                "thumbnailContentType": "",
+                "watermark": false,
+                "disclaimer": "No Disclaimer",
+                "parentOwnerRoles": [],
+                "ownerRoles": [],
+                "parentRoles": [],
+                "roles": [],
+                "tags": [
+                    "ASCET V6.2",
+                    "ASCET-RP",
+                    "ASCET",
+                    "Software"
+                ],
+                "userLabels": [],
+                "flexibleData": {}
+            },
+            "labels": {
+                "fr_WW": {
+                    "name": "(int) ASCET-RP V6.2.1 Hotfix 6",
+                    "description": "ASCET-RP V6.2.1 Hotfix 6 This hotfix contains the most current bug fixes for ASCET-RP V6.2.1. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support.\n\nID 19779 // Original name: ASCET-RP_621_HOTFIX6.zip"
+                },
+                "en_WW": {
+                    "name": "(int) ASCET-RP V6.2.1 Hotfix 6",
+                    "description": "ASCET-RP V6.2.1 Hotfix 6 This hotfix contains the most current bug fixes for ASCET-RP V6.2.1. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support.\n\nID 19779 // Original name: ASCET-RP_621_HOTFIX6.zip"
+                },
+                "zh_WW": {
+                    "name": "(int) ASCET-RP V6.2.1 Hotfix 6",
+                    "description": "ASCET-RP V6.2.1 Hotfix 6 This hotfix contains the most current bug fixes for ASCET-RP V6.2.1. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support.\n\nID 19779 // Original name: ASCET-RP_621_HOTFIX6.zip"
+                },
+                "ja_WW": {
+                    "name": "(int) ASCET-RP V6.2.1 Hotfix 6",
+                    "description": "ASCET-RP V6.2.1 Hotfix 6 This hotfix contains the most current bug fixes for ASCET-RP V6.2.1. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support.\n\nID 19779 // Original name: ASCET-RP_621_HOTFIX6.zip"
+                },
+                "ko_WW": {
+                    "name": "(int) ASCET-RP V6.2.1 Hotfix 6",
+                    "description": "ASCET-RP V6.2.1 Hotfix 6 This hotfix contains the most current bug fixes for ASCET-RP V6.2.1. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support.\n\nID 19779 // Original name: ASCET-RP_621_HOTFIX6.zip"
+                },
+                "de_WW": {
+                    "name": "(int) ASCET-RP V6.2.1 Hotfix 6",
+                    "description": "ASCET-RP V6.2.1 Hotfix 6 This hotfix contains the most current bug fixes for ASCET-RP V6.2.1. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support.\n\nID 19779 // Original name: ASCET-RP_621_HOTFIX6.zip"
+                }
+            }
+        },
+        {
+            "id": "9aec1e5c-8bcd-47da-8a23-586134c2e657",
+            "partitionKey": "etas",
+            "path": "/",
+            "fullPath": "/ASCET-RP_631_HOTFIX1.zip",
+            "totalSize": 1306905,
+            "name": "ASCET-RP_631_HOTFIX1.zip",
+            "objectType": "FILE",
+            "templateId": "",
+            "isPublic": true,
+            "toRemove": false,
+            "status": "RELEASED_WITHOUT_SCAN",
+            "metadata": {
+                "dateCreated": 1473292800000,
+                "dateUpdated": 1744709522636,
+                "dateScanned": 1759512965242,
+                "creator": "bartlomiej.sikora@pl.bosch.com",
+                "dateValidFrom": 1744675200000,
+                "folderCount": 0,
+                "fileCount": 0,
+                "version": "1",
+                "comment": "Werner Sandmann",
+                "contentType": "application/zip",
+                "blobUrl": "https://etasdownloadservice3.blob.core.windows.net/download-service-data/ASCET-RP_631_HOTFIX1.zip",
+                "thumbnailUrl": "",
+                "thumbnailContentType": "",
+                "watermark": false,
+                "disclaimer": "No Disclaimer",
+                "parentOwnerRoles": [],
+                "ownerRoles": [],
+                "parentRoles": [],
+                "roles": [],
+                "tags": [
+                    "ASCET",
+                    "Software"
+                ],
+                "userLabels": [],
+                "flexibleData": {}
+            },
+            "labels": {
+                "fr_WW": {
+                    "name": "(en) ASCET-RP V6.3.1 Hotfix 1",
+                    "description": "ASCET-RP V6.3.1 Hotfix 1 This hotfix contains the most current bug fixes for ASCET-RP V6.3.1. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "en_WW": {
+                    "name": "(en) ASCET-RP V6.3.1 Hotfix 1",
+                    "description": "ASCET-RP V6.3.1 Hotfix 1 This hotfix contains the most current bug fixes for ASCET-RP V6.3.1. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "zh_WW": {
+                    "name": "(en) ASCET-RP V6.3.1 Hotfix 1",
+                    "description": "ASCET-RP V6.3.1 Hotfix 1 This hotfix contains the most current bug fixes for ASCET-RP V6.3.1. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "ja_WW": {
+                    "name": "(en) ASCET-RP V6.3.1 Hotfix 1",
+                    "description": "ASCET-RP V6.3.1 Hotfix 1 This hotfix contains the most current bug fixes for ASCET-RP V6.3.1. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "ko_WW": {
+                    "name": "(en) ASCET-RP V6.3.1 Hotfix 1",
+                    "description": "ASCET-RP V6.3.1 Hotfix 1 This hotfix contains the most current bug fixes for ASCET-RP V6.3.1. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "de_WW": {
+                    "name": "(en) ASCET-RP V6.3.1 Hotfix 1",
+                    "description": "ASCET-RP V6.3.1 Hotfix 1 This hotfix contains the most current bug fixes for ASCET-RP V6.3.1. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                }
+            }
+        },
+        {
+            "id": "1e6dd22b-16e3-4705-9c65-f368ad7dca36",
+            "partitionKey": "etas",
+            "path": "/",
+            "fullPath": "/ASCET-RP_641_HOTFIX1.zip",
+            "totalSize": 237854148,
+            "name": "ASCET-RP_641_HOTFIX1.zip",
+            "objectType": "FILE",
+            "templateId": "",
+            "isPublic": true,
+            "toRemove": false,
+            "status": "RELEASED_WITHOUT_SCAN",
+            "metadata": {
+                "dateCreated": 1480464000000,
+                "dateUpdated": 1744709531824,
+                "dateScanned": 1759512965242,
+                "creator": "bartlomiej.sikora@pl.bosch.com",
+                "dateValidFrom": 1744675200000,
+                "folderCount": 0,
+                "fileCount": 0,
+                "version": "1",
+                "comment": "Werner Sandmann",
+                "contentType": "application/zip",
+                "blobUrl": "https://etasdownloadservice3.blob.core.windows.net/download-service-data/ASCET-RP_641_HOTFIX1.zip",
+                "thumbnailUrl": "",
+                "thumbnailContentType": "",
+                "watermark": false,
+                "disclaimer": "No Disclaimer",
+                "parentOwnerRoles": [],
+                "ownerRoles": [],
+                "parentRoles": [],
+                "roles": [],
+                "tags": [
+                    "ASCET",
+                    "Software"
+                ],
+                "userLabels": [],
+                "flexibleData": {}
+            },
+            "labels": {
+                "fr_WW": {
+                    "name": "(en) ASCET-RP V6.4.1 Hotfix 1",
+                    "description": "ASCET-RP V6.4.1 Hotfix 1 This hotfix contains the most current bug fixes for ASCET-RP V6.4.1. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "en_WW": {
+                    "name": "(en) ASCET-RP V6.4.1 Hotfix 1",
+                    "description": "ASCET-RP V6.4.1 Hotfix 1 This hotfix contains the most current bug fixes for ASCET-RP V6.4.1. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "zh_WW": {
+                    "name": "(en) ASCET-RP V6.4.1 Hotfix 1",
+                    "description": "ASCET-RP V6.4.1 Hotfix 1 This hotfix contains the most current bug fixes for ASCET-RP V6.4.1. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "ja_WW": {
+                    "name": "(en) ASCET-RP V6.4.1 Hotfix 1",
+                    "description": "ASCET-RP V6.4.1 Hotfix 1 This hotfix contains the most current bug fixes for ASCET-RP V6.4.1. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "ko_WW": {
+                    "name": "(en) ASCET-RP V6.4.1 Hotfix 1",
+                    "description": "ASCET-RP V6.4.1 Hotfix 1 This hotfix contains the most current bug fixes for ASCET-RP V6.4.1. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                },
+                "de_WW": {
+                    "name": "(en) ASCET-RP V6.4.1 Hotfix 1",
+                    "description": "ASCET-RP V6.4.1 Hotfix 1 This hotfix contains the most current bug fixes for ASCET-RP V6.4.1. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support."
+                }
+            }
+        },
+        {
+            "id": "36cda44a-bac9-47be-a079-f29ff59a9726",
+            "partitionKey": "etas",
+            "path": "/",
+            "fullPath": "/ASCET-RP_648_Hotfix1.zip",
+            "totalSize": 400379,
+            "name": "ASCET-RP_648_Hotfix1.zip",
+            "objectType": "FILE",
+            "templateId": "",
+            "isPublic": true,
+            "toRemove": false,
+            "status": "RELEASED_WITHOUT_SCAN",
+            "metadata": {
+                "dateCreated": 1746019629882,
+                "dateUpdated": 1746019629882,
+                "dateScanned": 1759512965242,
+                "creator": "nicolas.schoenstein@etas.com",
+                "dateValidFrom": 1745971200000,
+                "folderCount": 0,
+                "fileCount": 0,
+                "version": "1",
+                "comment": "Werner Sandmann",
+                "contentType": "application/x-zip-compressed",
+                "blobUrl": "https://etasdownloadservice3.blob.core.windows.net/download-service-data/ASCET-RP_648_Hotfix1.zip",
+                "thumbnailUrl": "",
+                "thumbnailContentType": "",
+                "watermark": false,
+                "disclaimer": "No Disclaimer",
+                "parentOwnerRoles": [],
+                "ownerRoles": [],
+                "parentRoles": [],
+                "roles": [],
+                "tags": [
+                    "ASCET-RP V6.4",
+                    "ASCET-RP",
+                    "Hotfix",
+                    "ASCET"
+                ],
+                "userLabels": [],
+                "flexibleData": {}
+            },
+            "labels": {
+                "fr_WW": {
+                    "name": "(en) ASCET-RP V6.4.8 Hotfix 1",
+                    "description": "ASCET-RP V6.4.8 Hotfix 1\nThis hotfix contains the most current bug fixes for ASCET V6.4.8. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support.\n\nID -"
+                },
+                "en_WW": {
+                    "name": "(en) ASCET-RP V6.4.8 Hotfix 1",
+                    "description": "ASCET-RP V6.4.8 Hotfix 1\nThis hotfix contains the most current bug fixes for ASCET V6.4.8. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support.\n\nID -"
+                },
+                "zh_WW": {
+                    "name": "(en) ASCET-RP V6.4.8 Hotfix 1",
+                    "description": "ASCET-RP V6.4.8 Hotfix 1\nThis hotfix contains the most current bug fixes for ASCET V6.4.8. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support.\n\nID -"
+                },
+                "ja_WW": {
+                    "name": "(en) ASCET-RP V6.4.8 Hotfix 1",
+                    "description": "ASCET-RP V6.4.8 Hotfix 1\nThis hotfix contains the most current bug fixes for ASCET V6.4.8. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support.\n\nID -"
+                },
+                "ko_WW": {
+                    "name": "(en) ASCET-RP V6.4.8 Hotfix 1",
+                    "description": "ASCET-RP V6.4.8 Hotfix 1\nThis hotfix contains the most current bug fixes for ASCET V6.4.8. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support.\n\nID -"
+                },
+                "de_WW": {
+                    "name": "(en) ASCET-RP V6.4.8 Hotfix 1",
+                    "description": "ASCET-RP V6.4.8 Hotfix 1\nThis hotfix contains the most current bug fixes for ASCET V6.4.8. The functionality of the bug fixes has been thoroughly tested and guaranteed. However, this hotfix has not been subject to the complete release tests of ASCET. Therefore, it is not possible to guarantee the usual high quality standards for this hotfix. ETAS GmbH accepts no further obligation in relation to this hotfix. If you need more detailed information about the content of the ASCET hotfixes, please feel free to contact your regional Customer Support.\n\nID -"
+                }
+            }
+        },
+        {
+            "id": "eb35da62-e4e5-4986-9eac-11d461f1d519",
+            "partitionKey": "etas",
+            "path": "/",
+            "fullPath": "/ASCET-RP_V5.4_Manual.pdf",
+            "totalSize": 4581506,
+            "name": "ASCET-RP_V5.4_Manual.pdf",
+            "objectType": "FILE",
+            "templateId": "",
+            "isPublic": true,
+            "toRemove": false,
+            "status": "RELEASED_WITHOUT_SCAN",
+            "metadata": {
+                "dateCreated": 1229644800000,
+                "dateUpdated": 1744709546949,
+                "dateScanned": 1759512965242,
+                "creator": "bartlomiej.sikora@pl.bosch.com",
+                "dateValidFrom": 1744675200000,
+                "folderCount": 0,
+                "fileCount": 0,
+                "version": "1",
+                "comment": "Werner Sandmann",
+                "contentType": "application/pdf",
+                "blobUrl": "https://etasdownloadservice3.blob.core.windows.net/download-service-data/ASCET-RP_V5.4_Manual.pdf",
+                "thumbnailUrl": "",
+                "thumbnailContentType": "",
+                "watermark": false,
+                "disclaimer": "No Disclaimer",
+                "parentOwnerRoles": [],
+                "ownerRoles": [],
+                "parentRoles": [],
+                "roles": [],
+                "tags": [
+                    "ASCET-RP",
+                    "Technical",
+                    "Documentation",
+                    "Manual",
+                    "ASCET"
+                ],
+                "userLabels": [],
+                "flexibleData": {}
+            },
+            "labels": {
+                "fr_WW": {
+                    "name": "(en) ASCET-RP V5.4 User Guide",
+                    "description": "ASCET-RP V5.4 User Guide"
+                },
+                "en_WW": {
+                    "name": "(en) ASCET-RP V5.4 User Guide",
+                    "description": "ASCET-RP V5.4 User Guide"
+                },
+                "zh_WW": {
+                    "name": "(en) ASCET-RP V5.4 User Guide",
+                    "description": "ASCET-RP V5.4 User Guide"
+                },
+                "ja_WW": {
+                    "name": "(en) ASCET-RP V5.4 User Guide",
+                    "description": "ASCET-RP V5.4 User Guide"
+                },
+                "ko_WW": {
+                    "name": "(en) ASCET-RP V5.4 User Guide",
+                    "description": "ASCET-RP V5.4 User Guide"
+                },
+                "de_WW": {
+                    "name": "(en) ASCET-RP V5.4 Benutzerhandbuch",
+                    "description": "ASCET-RP V5.4 Benutzerhandbuch"
+                }
+            }
+        }
+    ],
+    "breadcrumbs": [],
+    "favoriteStorageObjectIds": [],
+    "parentOwnerRoles": [],
+    "parentRoles": [],
+    "parentLocales": [],
+    "totalPages": 41,
+    "pageSize": 25,
+    "totalCount": 1017
+}
