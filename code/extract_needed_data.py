@@ -2,7 +2,7 @@ import json
 import sys
 
 # Defaults (can be overridden via CLI)
-input_filename = sys.argv[1] if len(sys.argv) > 1 else "etas_data_TEST.json"
+input_filename = sys.argv[1] if len(sys.argv) > 1 else "etas_data_total.json"
 output_filename = sys.argv[2] if len(sys.argv) > 2 else "gefilterte_daten_erweitert.json"
 
 # Preferred languages for labels (first match wins)
@@ -14,6 +14,7 @@ BASE_FIELDS = {
     "id": ("id",),
     "name": ("name",),
     "tags": ("metadata", "tags"),  # list or dict; will be copied as-is
+    "timestamp": ("metadata", "dateCreated"),
 }
 
 def get_nested_value(obj, path):
