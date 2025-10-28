@@ -1,0 +1,4 @@
+.env*
+
+# Ignore helper script
+chromaDB_helper.py
