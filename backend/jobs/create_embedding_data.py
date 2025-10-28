@@ -4,7 +4,7 @@ import time
 import requests
 
 # ================== LLM Farm (OpenAI-compatible) ==================
-FARM_API_KEY = os.getenv("FARM_API_KEY", "8ca007570cc24e1fbf8c0c8de7fffe8f")  # <— put your key here or set env var
+FARM_API_KEY = os.getenv("FARM_API_KEY", "xyzzy")  # <— put your key here or set env var
 # GPT-4o-mini deployment URL from your mail:
 API_URL = (
     "https://aoai-farm.bosch-temp.com/"
