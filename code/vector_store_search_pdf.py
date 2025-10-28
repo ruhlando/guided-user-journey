@@ -1,4 +1,4 @@
-# file: agent.py
+# file: vector_store_search_pdf.py
 
 
 import fitz  # PyMuPDF
@@ -6,8 +6,8 @@ import os
 import chromadb
 import time
 import random
-import json  # Added for parsing the --where argument
-import argparse  # Added for CLI functionality
+import json
+import argparse
 from typing import List, Optional
 from dotenv import load_dotenv
 
@@ -41,8 +41,6 @@ client = OpenAI(
     default_headers={"genaiplatform-farm-subscription-key": FARM_API_KEY},
 )
 
-
-# --- CONFIGURATION FOR THIS SCRIPT ---
 PDF_FOLDER = "../faq_downloads"  # Default folder, can be overridden by CLI
 CHROMA_HOST = "localhost"
 CHROMA_PORT = 8000
@@ -108,7 +106,7 @@ class LLMFarmEmbeddings(Embeddings):
         return embeddings_list[0]
 
 
-# --- Helper Function: Image Detection ---
+# --- Helper Function: Image Detection --- TODO: Do we need this infomation? Discuss with etas team
 
 def create_image_lookup(pdf_path: str) -> set:
     """
@@ -145,10 +143,9 @@ def get_vector_store() -> Optional[Chroma]:
         print(f"Details: {e}")
         return None
 
-    # Initialize our custom embedding class
     try:
         embeddings = LLMFarmEmbeddings(
-            client=client,  # The globally defined client
+            client=client,
             deployment_name=EMB_DEPLOYMENT,
             api_version=API_VERSION,
         )
@@ -156,17 +153,17 @@ def get_vector_store() -> Optional[Chroma]:
         print("ERROR: The 'client' variable was not initialized globally.")
         return None
 
-    # Get or create the Collection (Vector Store)
+    # Get or create the Collection
     vector_store = Chroma(
         client=chroma_client,
         collection_name=COLLECTION_NAME,
-        embedding_function=embeddings,  # Pass our custom wrapper here!
+        embedding_function=embeddings,
     )
     print(f"[Info] Successfully connected to collection: '{COLLECTION_NAME}'")
     return vector_store
 
 
-# --- Main Logic: Indexing ---
+
 
 def process_folder_and_store_batchwise(pdf_folder_path: str):
     """
@@ -233,8 +230,6 @@ def process_folder_and_store_batchwise(pdf_folder_path: str):
                 continue
 
     print(f"\n[Finished] Total {total_chunks_added} new chunks added in this run.")
-    print("IMPORTANT: You have added new metadata. Make sure you are using a clean collection or have re-indexed all documents.")
-
 
 # --- Main Logic: Querying ---
 
@@ -274,14 +269,12 @@ def query_database(query_text: str, k: int, where_str: Optional[str]):
 
         # --- CONTEXT AUGMENTATION (Windowing) ---
         
-        # This set will track which chunks we've already included
-        # We use a tuple (source, chunk_index) as a unique key
         processed_chunks = set()
         
         # This list will hold the final text blocks for the LLM
         context_blocks = []
 
-        # 2. Process the TOP-1 result with high priority (build the window)
+        # Process the TOP-1 result with high priority
         top_doc = initial_results[0]
         source = top_doc.metadata.get('source')
         chunk_index = top_doc.metadata.get('chunk_index_in_doc')
@@ -291,7 +284,6 @@ def query_database(query_text: str, k: int, where_str: Optional[str]):
 
         # Check if the document has the required metadata to build a window
         if source is not None and chunk_index is not None:
-            # We have the metadata, let's find neighbors
             print(f"[Info] Top result is from '{source}', chunk {chunk_index}. Building window...")
             
             # Get the raw chromadb collection object from the LangChain wrapper
@@ -336,25 +328,25 @@ def query_database(query_text: str, k: int, where_str: Optional[str]):
             context_blocks.append(("\n\n---\n\n".join(window_texts), window_metadatas))
 
         else:
-            # Fallback: No 'chunk_index_in_doc'. Just use the top doc as-is.
+            # Fallback: No 'chunk_index_in_doc'. Just add the top doc as-is.
             print(f"[Warning] Top result from '{source}' is missing 'chunk_index_in_doc' metadata. Cannot build window. (Did you re-index?)")
             context_blocks.append((top_doc.page_content, [top_doc.metadata]))
             processed_chunks.add((source, chunk_index)) # Still mark it as processed
 
 
-        # 3. Process the REST of the k-1 results
+        # Process the REST of the k-1 results
         if k > 1:
             for doc in initial_results[1:]:
                 source = doc.metadata.get('source')
                 chunk_index = doc.metadata.get('chunk_index_in_doc')
                 
-                # Check if this chunk is *already* part of our window
+                # Check if this chunk is already part of our window
                 if (source, chunk_index) not in processed_chunks:
-                    # It's a new, relevant chunk. Add it as its own block.
+                    # new, relevant chunk. Add it as its own block.
                     context_blocks.append((doc.page_content, [doc.metadata]))
                     processed_chunks.add((source, chunk_index))
         
-        # 4. Format and print the final context for the LLM agent
+        # Format and print the final context for the LLM agent
         print("\n" + "="*40)
         print("--- FINAL CONTEXT FOR LLM AGENT ---")
         print("="*40 + "\n")
