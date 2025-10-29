@@ -5,10 +5,11 @@ import json
 import time
 import random
 import chromadb
-from chromadb.config import Settings
-from chromadb import PersistentClient
 from openai import OpenAI
 import argparse
+import dotenv
+
+dotenv.load_dotenv()
 
 # ========= CONFIG =========
 FARM_API_KEY = os.getenv("FARM_API_KEY")
@@ -19,7 +20,8 @@ EMB_BASE_URL   = "https://aoai-farm.bosch-temp.com/api/openai/deployments/askbos
 EMB_DEPLOYMENT = "askbosch-prod-farm-openai-text-embedding-3-small"
 API_VERSION    = "2024-10-21"
 
-CHROMA_DIR = os.getenv("CHROMA_DIR", "./chroma")
+CHROMA_HOST = "localhost"
+CHROMA_PORT = 8000
 COLLECTION_NAME = os.getenv("COLLECTION", "etas_docs")
 BATCH_SIZE = int(os.getenv("BATCH_SIZE", "128"))
 # ==========================
@@ -30,7 +32,7 @@ client = OpenAI(
     base_url=EMB_BASE_URL,
     default_headers={"genaiplatform-farm-subscription-key": FARM_API_KEY},
 )
-chroma_client = PersistentClient(path=CHROMA_DIR)
+chroma_client = chromadb.HttpClient(host=CHROMA_HOST, port=CHROMA_PORT)
 collection = chroma_client.get_or_create_collection(
     name=COLLECTION_NAME,
     metadata={"hnsw:space": "cosine"},
