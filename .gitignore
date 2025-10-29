@@ -2,3 +2,20 @@
 
 # Ignore helper script
 chromaDB_helper.py
+
+# Ignore local database files
+chroma/
+
+
+__pycache__/
+
+
+# PDF Downloads
+faq_downloads/
+
+
+# JSON Results
+ergebnisse_valide.json
+ergebnisse_invalide.json
+etas_data_total.json
+gefilterte_daten_erweitert.json
