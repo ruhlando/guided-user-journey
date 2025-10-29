@@ -1,0 +1,21 @@
+# LangChain and related libraries for agents, models, and graph flows
+langchain
+langchain-openai
+langchain-community
+langchain-core
+langgraph
+
+# Vector Database
+chromadb
+
+# PDF Processing (PyMuPDF)
+PyMuPDF
+
+# OpenAI SDK
+openai
+
+# For loading environment variables from .env files
+python-dotenv
+
+# For making HTTP requests
+requests

@@ -1,4 +1,5 @@
 .env*
+.venv/
 
 # Ignore helper script
 chromaDB_helper.py

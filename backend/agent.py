@@ -29,7 +29,7 @@ SYSTEM_PROMPT = """
         2. ALWAYS use the `search_documents` tool to find the relevant file.
         3. Carefully analyze the search results you receive.
         4. If the results are ambiguous (e.g., multiple versions), ask the user a clarifying question.
-        5. Formulate your answers in a friendly manner and base them exclusively on the results from the tool.
+        5. Formulate your answers in a friendly manner and base them exclusively on the results from the tool. Use the language of the user.
         """
 
 # Define the tool for the agent
