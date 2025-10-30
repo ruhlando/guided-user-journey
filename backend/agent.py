@@ -1,16 +1,15 @@
 # file: agent.py
 
 import os
-import json
 from dataclasses import dataclass
 from langchain.agents import create_agent
 from langchain_openai import AzureChatOpenAI
 from langchain.tools import tool
 from langgraph.checkpoint.memory import InMemorySaver
 
-# funkction to search documents/files
-# Import the single function we need from our vector_store module
 from vector_store_search import search_etas_documents
+from vector_store_search_pdf import answer_from_pdfs
+
 
 # --- LLM Farm Configuration ---
 FARM_API_KEY = os.environ.get("FARM_API_KEY")
@@ -20,57 +19,57 @@ if not FARM_API_KEY:
 os.environ["AZURE_OPENAI_API_KEY"] = FARM_API_KEY
 os.environ["OPENAI_API_KEY"] = "dummy"
 
-# Define system prompt
-SYSTEM_PROMPT = """
-        You are 'ETAS Agent', a helpful assistant for ETAS product documentation. Your goal is to help users find the correct document (documentation, downloads, software updates, etc.) precisely.
 
-        Your process:
-        1. Understand the user's request.
-        2. ALWAYS use the `search_documents` tool to find the relevant file.
-        3. Carefully analyze the search results you receive.
-        4. If the results are ambiguous (e.g., multiple versions), ask the user a clarifying question.
-        5. Formulate your answers in a friendly manner and base them exclusively on the results from the tool. Use the language of the user.
+SYSTEM_PROMPT = """
+        You are 'ETAS Agent', a helpful and precise assistant for ETAS product documentation.
+
+        You have two tools available:
+        1. `search_documents`: Use this tool when the user is LOOKING FOR a specific file, document, download, or hotfix. The goal is to find an item.
+        2. `find_answer_in_documents`: Use this tool when the user ASKS A QUESTION and wants an answer FROM INSIDE a document (e.g., "how do I...", "what is...", "explain..."). The goal is to find information.
+
+        Your Process:
+        1. First, analyze the user's intent: Are they searching FOR a file, or asking a question ABOUT something?
+        2. Based on the intent, choose EXACTLY ONE of the two tools to use.
+        3. Formulate a friendly answer based on the tool's output. Use the user's language.
         """
 
-# Define the tool for the agent
+# Tool 1: Searches for document metadata
 @tool
 def search_documents(query: str) -> str:
     """
-    Searches for ETAS product documents based on a user query.
-    This tool is a wrapper around the actual search function.
+    Searches for ETAS product documents, files, downloads, or hotfixes based on a user query.
+    Returns a list of matching document metadata.
     """
-    print(f"🤖 Agent is calling the search tool with query: '{query}'")
-    
-    # 1. Call the outsourced function from our search service
+    print(f"🤖 Agent is calling `search_documents` with query: '{query}'")
     search_results = search_etas_documents(query_text=query, k=5)
-    
-    # 2. Format the results into a clean string for the LLM
     if not search_results:
         return "No documents found."
         
-    formatted_results = []
-    for hit in search_results:
-        meta = hit.get('meta', {})
-        result_str = (
-            f"Document: {meta.get('name', 'N/A')}, "
-            f"Product: {meta.get('product', 'N/A')}, "
-            f"Type: {meta.get('type', 'N/A')}, "
-            f"Relevance Score: {hit.get('score', 0):.2f}"
-        )
-        formatted_results.append(result_str)
-        
-    # Combine the formatted results into a single string for the LLM
-    llm_input_string = "\n".join(formatted_results)
+    llm_input_string = "\n".join(
+        [
+            f"Document: {hit['meta'].get('name', 'N/A')}, Product: {hit['meta'].get('product', 'N/A')}, Type: {hit['meta'].get('type', 'N/A')}"
+            for hit in search_results
+        ]
+    )
     
-    # --- NEU: GIB DIE ROHEN ERGEBNISSE IN DER CLI AUS ---
     print("\n✅ --- Tool Output (RAW results sent to LLM) ---")
     print(llm_input_string)
     print("------------------------------------------------\n")
-    # ----------------------------------------------------
-    
-    # 3. Return the formatted string to the agent
     return llm_input_string
 
+
+@tool
+def find_answer_in_documents(question: str) -> str:
+    """
+    Searches inside all available PDF documents (like FAQs and manuals) to find a direct answer to a user's question.
+    Returns relevant text passages that contain the answer.
+    """
+    print(f"🤖 Agent is calling `find_answer_in_documents` with question: '{question}'")
+    
+    return answer_from_pdfs(query=question)
+
+
+# --- Agent Configuration and Creation ---
 
 # Configure model for LLM Farm
 model = AzureChatOpenAI(
@@ -95,7 +94,7 @@ checkpointer = InMemorySaver()
 agent = create_agent(
     model=model,
     system_prompt=SYSTEM_PROMPT,
-    tools=[search_documents],
+    tools=[search_documents, find_answer_in_documents],
     response_format=ResponseFormat,
     checkpointer=checkpointer
 )
@@ -104,36 +103,29 @@ agent = create_agent(
 # --- Run agent --- 
 
 if __name__ == "__main__":
-    print("🚀 Starting ETAS Agent in interactive mode...")
+    print("🚀 Starting ETAS Agent with multi-tool capabilities...")
     print("👉 Type 'exit' or 'quit' to end the conversation.")
     
-    # Generate a unique ID for this entire conversation session
-    # In a real app, you would manage this ID per user session
     config = {"configurable": {"thread_id": "session_12345"}}
     
     while True:
         try:
-            # 1. Get user input from the command line
             user_input = input("\n👤 You: ")
             
-            # 2. Check for exit condition
             if user_input.lower() in ["exit", "quit"]:
                 print("👋 Goodbye!")
                 break
             
-            # 3. Invoke the agent with the user's message
             response = agent.invoke(
                 {"messages": [{"role": "user", "content": user_input}]},
-                config=config  # Use the same config/thread_id for every call
+                config=config
             )
             
-            # 4. Print the agent's helpful response
             agent_response = response.get('structured_response')
             if agent_response:
                 print(f"🤖 Agent: {agent_response.helpful_response}")
 
         except KeyboardInterrupt:
-            # Allow clean exit with Ctrl+C
             print("\n👋 Goodbye!")
             break
         except Exception as e:
