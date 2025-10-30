@@ -1,0 +1,350 @@
+/**
+ * Document Chatbot - Floating Widget Version
+ * Handles all chat logic, API communication, UI interactions and widget toggle
+ */
+
+// === Configuration ===
+const CONFIG = {
+    // Replace with your actual REST API endpoint
+    API_URL: "http://localhost:5000/api/chat",
+    
+    // API request timeout in milliseconds
+    TIMEOUT: 30000,
+    
+    // Maximum message length
+    MAX_MESSAGE_LENGTH: 2000,
+    
+    // Auto-scroll behavior
+    AUTO_SCROLL: true,
+    
+    // Show welcome message on widget open
+    SHOW_WELCOME: true
+};
+
+// === State Management ===
+const state = {
+    messages: [],
+    isProcessing: false,
+    isWidgetOpen: false,
+    welcomeShown: false
+};
+
+// === DOM Elements ===
+const elements = {
+    chatWidget: null,
+    chatWindow: null,
+    chatForm: null,
+    chatInput: null,
+    sendBtn: null,
+    loadingIndicator: null,
+    toggleBtn: null,
+    closeBtn: null
+};
+
+/**
+ * Initialize the application when DOM is ready
+ */
+document.addEventListener('DOMContentLoaded', function() {
+    initializeElements();
+    initializeEventListeners();
+});
+
+/**
+ * Cache DOM elements for better performance
+ */
+function initializeElements() {
+    elements.chatWidget = document.getElementById('chatWidget');
+    elements.chatWindow = document.getElementById('chatWindow');
+    elements.chatForm = document.getElementById('chatForm');
+    elements.chatInput = document.getElementById('chatInput');
+    elements.sendBtn = document.getElementById('sendBtn');
+    elements.loadingIndicator = document.getElementById('loadingIndicator');
+    elements.toggleBtn = document.getElementById('chatToggleBtn');
+    elements.closeBtn = document.getElementById('chatCloseBtn');
+}
+
+/**
+ * Set up all event listeners
+ */
+function initializeEventListeners() {
+    // Toggle button to open chat widget
+    elements.toggleBtn.addEventListener('click', openChatWidget);
+    
+    // Close button to close chat widget
+    elements.closeBtn.addEventListener('click', closeChatWidget);
+    
+    // Form submission with preventDefault to avoid page reload
+    elements.chatForm.addEventListener('submit', handleFormSubmit);
+    
+    // Auto-resize textarea on input
+    elements.chatInput.addEventListener('input', autoResizeTextarea);
+    
+    // Enter key to send (Shift+Enter for new line)
+    elements.chatInput.addEventListener('keydown', handleKeyPress);
+    
+    // Close widget when clicking outside (optional)
+    // document.addEventListener('click', handleOutsideClick);
+}
+
+/**
+ * Open the chat widget
+ */
+function openChatWidget() {
+    state.isWidgetOpen = true;
+    elements.chatWidget.classList.add('active');
+    elements.toggleBtn.classList.add('hidden');
+    
+    // Show welcome message on first open
+    if (CONFIG.SHOW_WELCOME && !state.welcomeShown) {
+        displayWelcomeMessage();
+        state.welcomeShown = true;
+    }
+    
+    // Focus input field
+    setTimeout(() => {
+        elements.chatInput.focus();
+    }, 300);
+}
+
+/**
+ * Close the chat widget
+ */
+function closeChatWidget() {
+    state.isWidgetOpen = false;
+    elements.chatWidget.classList.remove('active');
+    elements.toggleBtn.classList.remove('hidden');
+}
+
+/**
+ * Handle clicks outside the widget (optional feature)
+ */
+function handleOutsideClick(e) {
+    if (state.isWidgetOpen && 
+        !elements.chatWidget.contains(e.target) && 
+        !elements.toggleBtn.contains(e.target)) {
+        closeChatWidget();
+    }
+}
+
+/**
+ * Display welcome message when chat opens
+ */
+function displayWelcomeMessage() {
+    const welcomeText = "Hallo! Ich bin Ihr Dokument-Chatbot. Wie kann ich Ihnen heute helfen?";
+    addMessage(welcomeText, 'ai');
+    scrollToBottom();
+}
+
+/**
+ * Handle form submission
+ * @param {Event} e - Submit event
+ */
+async function handleFormSubmit(e) {
+    // CRITICAL: Prevent default form behavior to avoid page reload
+    e.preventDefault();
+    e.stopPropagation();
+    
+    // Get and validate user input
+    const messageText = elements.chatInput.value.trim();
+    if (!messageText || state.isProcessing) return;
+    
+    // Check message length
+    if (messageText.length > CONFIG.MAX_MESSAGE_LENGTH) {
+        alert(`Nachricht ist zu lang. Maximal ${CONFIG.MAX_MESSAGE_LENGTH} Zeichen erlaubt.`);
+        return;
+    }
+    
+    // Clear input and disable form
+    elements.chatInput.value = '';
+    autoResizeTextarea(); // Reset textarea height after clearing
+    setProcessingState(true);
+    
+    // Display user message
+    addMessage(messageText, 'user');
+    scrollToBottom();
+    
+    // Call API and handle response
+    try {
+        const response = await callAPI(messageText);
+        addMessage(response, 'ai');
+    } catch (error) {
+        console.error('API Error:', error);
+        addMessage('Entschuldigung, es gab einen Fehler bei der Verarbeitung Ihrer Anfrage. Bitte versuchen Sie es erneut.', 'ai');
+    } finally {
+        setProcessingState(false);
+        elements.chatInput.focus();
+        scrollToBottom();
+    }
+}
+
+/**
+ * Add a message to the chat window
+ * @param {string} text - Message text
+ * @param {string} sender - 'user' or 'ai'
+ */
+function addMessage(text, sender) {
+    const timestamp = getCurrentTime();
+    
+    // Store message in state
+    state.messages.push({
+        text: text,
+        sender: sender,
+        timestamp: timestamp
+    });
+    
+    // Create message element
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message ${sender}`;
+    
+    const bubbleDiv = document.createElement('div');
+    bubbleDiv.className = 'message-bubble';
+    bubbleDiv.innerHTML = `
+        ${escapeHtml(text)}
+        <span class="timestamp">${timestamp}</span>
+    `;
+    
+    messageDiv.appendChild(bubbleDiv);
+    elements.chatWindow.appendChild(messageDiv);
+}
+
+/**
+ * Make REST API call to backend
+ * @param {string} userMessage - User's message
+ * @returns {Promise<string>} - AI response
+ */
+async function callAPI(userMessage) {
+    // Create abort controller for timeout
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), CONFIG.TIMEOUT);
+    
+    try {
+        const response = await fetch(CONFIG.API_URL, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                // Add any authentication headers here
+                // 'Authorization': 'Bearer YOUR_TOKEN'
+            },
+            body: JSON.stringify({
+                message: userMessage,
+                timestamp: new Date().toISOString()
+            }),
+            signal: controller.signal
+        });
+        
+        clearTimeout(timeoutId);
+        
+        // Check if response is OK
+        if (!response.ok) {
+            const errorData = await response.json().catch(() => ({}));
+            throw new Error(errorData.message || `HTTP Error ${response.status}`);
+        }
+        
+        // Parse response
+        const data = await response.json();
+        
+        // Adjust this based on your API's response structure
+        return data.response || data.message || data.text || 'Keine Antwort erhalten.';
+        
+    } catch (error) {
+        if (error.name === 'AbortError') {
+            throw new Error('Anfrage hat zu lange gedauert. Bitte versuchen Sie es erneut.');
+        }
+        throw error;
+    }
+}
+
+/**
+ * Set processing state (loading, disabled inputs)
+ * @param {boolean} isProcessing - Whether app is processing
+ */
+function setProcessingState(isProcessing) {
+    state.isProcessing = isProcessing;
+    elements.chatInput.disabled = isProcessing;
+    elements.sendBtn.disabled = isProcessing;
+    
+    if (isProcessing) {
+        elements.loadingIndicator.classList.add('active');
+    } else {
+        elements.loadingIndicator.classList.remove('active');
+    }
+}
+
+/**
+ * Scroll chat window to bottom smoothly
+ */
+function scrollToBottom() {
+    if (CONFIG.AUTO_SCROLL) {
+        requestAnimationFrame(() => {
+            elements.chatWindow.scrollTop = elements.chatWindow.scrollHeight;
+        });
+    }
+}
+
+/**
+ * Auto-resize textarea based on content
+ */
+function autoResizeTextarea() {
+    elements.chatInput.style.height = 'auto';
+    const newHeight = Math.min(elements.chatInput.scrollHeight, 100);
+    elements.chatInput.style.height = newHeight + 'px';
+}
+
+/**
+ * Handle keyboard shortcuts
+ * @param {KeyboardEvent} e - Keyboard event
+ */
+function handleKeyPress(e) {
+    // Send on Enter (without Shift)
+    if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        // Manually trigger form submission
+        handleFormSubmit(e);
+        
+        return false;
+    }
+}
+
+/**
+ * Get current time formatted as HH:MM
+ * @returns {string} - Formatted time
+ */
+function getCurrentTime() {
+    const now = new Date();
+    const hours = now.getHours().toString().padStart(2, '0');
+    const minutes = now.getMinutes().toString().padStart(2, '0');
+    return `${hours}:${minutes}`;
+}
+
+/**
+ * Escape HTML to prevent XSS attacks
+ * @param {string} text - Raw text
+ * @returns {string} - Escaped text
+ */
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+/**
+ * Optional: Export chat history
+ * @returns {Array} - Array of messages
+ */
+function exportChatHistory() {
+    return state.messages;
+}
+
+/**
+ * Optional: Clear chat history
+ */
+function clearChat() {
+    state.messages = [];
+    elements.chatWindow.innerHTML = '';
+    state.welcomeShown = false;
+    if (state.isWidgetOpen && CONFIG.SHOW_WELCOME) {
+        displayWelcomeMessage();
+    }
+}
