@@ -1,6 +1,5 @@
 # file: pdf_search_service.py
 
-import fitz  # PyMuPDF
 import os
 import chromadb
 import time
@@ -90,19 +89,6 @@ class LLMFarmEmbeddings(Embeddings):
         return embeddings_list[0]
 
 
-def create_image_lookup(pdf_path: str) -> set:
-    image_pages = set()
-    try:
-        doc = fitz.open(pdf_path)
-        for page_index, page in enumerate(doc):
-            if page.get_images():
-                image_pages.add(page_index)
-        doc.close()
-        return image_pages
-    except Exception as e:
-        print(f"  [Warning] Could not check '{pdf_path}' for images: {e}")
-        return image_pages
-
 def get_vector_store() -> Optional[Chroma]:
     print(f"[Info] Connecting to ChromaDB on {CHROMA_HOST}:{CHROMA_PORT}...")
     try:
@@ -167,7 +153,6 @@ def query_database(query_text: str, k: int, where_str: Optional[str]):
         print("No results found.")
         return
     
-    # ... (Your existing printing and windowing logic for CLI can stay here)
     print("\n" + "="*40)
     print("--- CLI TEST: FINAL CONTEXT FOR LLM AGENT ---")
     print("="*40 + "\n")
