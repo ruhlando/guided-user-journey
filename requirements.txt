@@ -19,3 +19,9 @@ python-dotenv
 
 # For making HTTP requests
 requests
+
+# API framework
+fastapi
+uvicorn
+
+
