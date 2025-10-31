@@ -39,7 +39,7 @@ client = OpenAI(
     default_headers={"genaiplatform-farm-subscription-key": FARM_API_KEY},
 )
 
-PDF_FOLDER = "../faq_downloads"
+PDF_FOLDER = "./faq_downloads"
 CHROMA_HOST = "localhost"
 CHROMA_PORT = 8000
 COLLECTION_NAME = "pdf_collection"
@@ -113,6 +113,11 @@ def process_folder_and_store_batchwise(pdf_folder_path: str):
         print(f"ERROR: The folder '{abs_pdf_folder}' was not found.")
         return
 
+    with open(f"./etas_data_total.json", "r", encoding="utf-8") as f_json:
+        json_data = json.load(f_json)
+    if json_data is None:
+        print("ERROR: Could not load ETAS data for metadata enrichment.")
+        return
     print(f"--- Starting processing of folder: {abs_pdf_folder} ---")
     vector_store = get_vector_store()
     if vector_store is None:
@@ -130,6 +135,9 @@ def process_folder_and_store_batchwise(pdf_folder_path: str):
 
                 for i, chunk in enumerate(chunks_this_pdf):
                     chunk.metadata['source'] = filename
+                    chunk.metadata['id'] = next((d['id'] for d in json_data if d['name'] == filename), 'unknown')
+                    if chunk.metadata['id'] == 'unknown':
+                        print(f"  [Warning] No matching ETAS metadata found for '{filename}'.")
                     chunk.metadata['chunk_index_in_doc'] = i
 
                 if chunks_this_pdf:
@@ -156,7 +164,6 @@ def query_database(query_text: str, k: int, where_str: Optional[str]):
     print("\n" + "="*40)
     print("--- CLI TEST: FINAL CONTEXT FOR LLM AGENT ---")
     print("="*40 + "\n")
-    # For simplicity, we just print the top result's content for the CLI test
     print(initial_results[0].page_content)
 
 
@@ -186,6 +193,7 @@ def answer_from_pdfs(query: str, k: int = 3) -> str:
         # This provides more context than a single chunk.
         top_doc = initial_results[0]
         source = top_doc.metadata.get('source')
+        id = top_doc.metadata.get('id')
         chunk_index = top_doc.metadata.get('chunk_index_in_doc')
         
         context_texts = []
