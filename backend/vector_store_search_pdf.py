@@ -1,6 +1,5 @@
 # file: pdf_search_service.py
 
-import fitz  # PyMuPDF
 import os
 import chromadb
 import time
@@ -40,7 +39,7 @@ client = OpenAI(
     default_headers={"genaiplatform-farm-subscription-key": FARM_API_KEY},
 )
 
-PDF_FOLDER = "../faq_downloads"
+PDF_FOLDER = "./faq_downloads"
 CHROMA_HOST = "localhost"
 CHROMA_PORT = 8000
 COLLECTION_NAME = "pdf_collection"
@@ -90,19 +89,6 @@ class LLMFarmEmbeddings(Embeddings):
         return embeddings_list[0]
 
 
-def create_image_lookup(pdf_path: str) -> set:
-    image_pages = set()
-    try:
-        doc = fitz.open(pdf_path)
-        for page_index, page in enumerate(doc):
-            if page.get_images():
-                image_pages.add(page_index)
-        doc.close()
-        return image_pages
-    except Exception as e:
-        print(f"  [Warning] Could not check '{pdf_path}' for images: {e}")
-        return image_pages
-
 def get_vector_store() -> Optional[Chroma]:
     print(f"[Info] Connecting to ChromaDB on {CHROMA_HOST}:{CHROMA_PORT}...")
     try:
@@ -127,6 +113,11 @@ def process_folder_and_store_batchwise(pdf_folder_path: str):
         print(f"ERROR: The folder '{abs_pdf_folder}' was not found.")
         return
 
+    with open(f"./etas_data_total.json", "r", encoding="utf-8") as f_json:
+        json_data = json.load(f_json)
+    if json_data is None:
+        print("ERROR: Could not load ETAS data for metadata enrichment.")
+        return
     print(f"--- Starting processing of folder: {abs_pdf_folder} ---")
     vector_store = get_vector_store()
     if vector_store is None:
@@ -144,6 +135,9 @@ def process_folder_and_store_batchwise(pdf_folder_path: str):
 
                 for i, chunk in enumerate(chunks_this_pdf):
                     chunk.metadata['source'] = filename
+                    chunk.metadata['id'] = next((d['id'] for d in json_data if d['name'] == filename), 'unknown')
+                    if chunk.metadata['id'] == 'unknown':
+                        print(f"  [Warning] No matching ETAS metadata found for '{filename}'.")
                     chunk.metadata['chunk_index_in_doc'] = i
 
                 if chunks_this_pdf:
@@ -167,11 +161,9 @@ def query_database(query_text: str, k: int, where_str: Optional[str]):
         print("No results found.")
         return
     
-    # ... (Your existing printing and windowing logic for CLI can stay here)
     print("\n" + "="*40)
     print("--- CLI TEST: FINAL CONTEXT FOR LLM AGENT ---")
     print("="*40 + "\n")
-    # For simplicity, we just print the top result's content for the CLI test
     print(initial_results[0].page_content)
 
 
@@ -201,6 +193,7 @@ def answer_from_pdfs(query: str, k: int = 3) -> str:
         # This provides more context than a single chunk.
         top_doc = initial_results[0]
         source = top_doc.metadata.get('source')
+        id = top_doc.metadata.get('id')
         chunk_index = top_doc.metadata.get('chunk_index_in_doc')
         
         context_texts = []
@@ -217,12 +210,19 @@ def answer_from_pdfs(query: str, k: int = 3) -> str:
             
             # Combine the window into a single coherent text block
             final_context = "\n\n---\n\n".join(context_texts)
-            print(f"✅ PDF Service: Created context window from '{source}' to return to agent.")
-            return final_context
+
+            header = f"Context from Document ID: {id} (Source: {source})\n\n"
+
+
+            print(f"✅ PDF Service: Created context window from '{source}' (ID: {id}) to return to agent.")
+            return header + final_context
         else:
             # Fallback for older documents that might not have the chunk_index metadata
             print(f"⚠️ PDF Service: Top result missing 'chunk_index_in_doc'. Returning content as is.")
-            return top_doc.page_content
+
+            header = f"Context from Document ID: {id} (Source: {source})\n\n"
+
+            return header + top_doc.page_content
 
     except Exception as e:
         print(f"🔥 PDF Service Error: {e}")

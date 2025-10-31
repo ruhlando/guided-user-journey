@@ -92,6 +92,8 @@ try:
         print(f"Load FAQ from '{INPUT_FILENAME}'...")
         data = json.load(f)
 
+    counter = 0
+
     for item in data:
         path = item.get("path")
         if path == PATH:
@@ -100,9 +102,10 @@ try:
             name = item.get("name")
             token = fetch_token(id)
             download_file(token, name)
+            counter += 1
         else:
             continue
-
+    print(f"✅ Downloaded {counter} FAQ file(s) to folder '{DOWNLOAD_PATH}'")
 except Exception as e:
     print(f"❌ Error loading FAQ data from '{INPUT_FILENAME}': {e}")
 
