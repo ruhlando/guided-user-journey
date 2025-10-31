@@ -1,13 +1,13 @@
 # file: main.py
 
 from fastapi import FastAPI, Request, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from contextlib import asynccontextmanager
-from typing import Optional
+from typing import Optional, List, Dict, Any
 
 # Import the agent creation function and response schema
 from agent_setup import create_etas_agent, ResponseFormat
-
+from vector_store_search import search_etas_documents
 
 class ChatRequest(BaseModel):
     """API model for incoming chat requests."""
@@ -19,6 +19,22 @@ class ChatResponse(BaseModel):
     helpful_response: str
     source_document: Optional[str] = None
 
+class SearchRequest(BaseModel):
+    """API model for incoming search requests."""
+    query: str
+    k: Optional[int] = 5 # Number of results to return
+
+class SearchResult(BaseModel):
+    """Represents a single search result document."""
+    name: str = "N/A"
+    product: str = "N/A"
+    type: str = "N/A"
+    id: str = "N/A"
+    score: float = Field("relevance_score", description="Relevance score")
+
+class SearchResponse(BaseModel):
+    """API model for outgoing search results."""
+    results: List[SearchResult]
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -30,7 +46,6 @@ async def lifespan(app: FastAPI):
     # Load the agent instance into the app state
     app.state.agent = create_etas_agent()
     yield
-    # (Optional) Code to run on shutdown
     print("Server shutting down...")
 
 
@@ -77,6 +92,39 @@ async def chat_with_agent(request_body: ChatRequest, request: Request):
     except Exception as e:
         print(f"🔥 An error occurred: {e}")
         raise HTTPException(status_code=500, detail=f"Error during agent processing: {e}")
+    
+@app.post("/search", response_model=SearchResponse)
+async def direct_search(request_body: SearchRequest):
+    """
+    Performs a direct vector search for documents and returns raw results
+    with scores, bypassing the LLM agent.
+    """
+    try:
+        raw_hits = search_etas_documents(
+            query_text=request_body.query, 
+            k=request_body.k
+        )
+        
+        formatted_results: List[SearchResult] = []
+        for hit in raw_hits:
+            meta = hit.get('meta', {})
+            score = hit.get('score', 0.0)
+            
+            formatted_results.append(
+                SearchResult(
+                    name=meta.get('name', 'N/A'),
+                    product=meta.get('product', 'N/A'),
+                    type=meta.get('type', 'N/A'),
+                    id=meta.get('id', 'N/A'),
+                    score=score
+                )
+            )
+
+        return SearchResponse(results=formatted_results)
+
+    except Exception as e:
+        print(f"🔥 An error occurred during search: {e}")
+        raise HTTPException(status_code=500, detail=f"Error during search processing: {e}")
 
 @app.get("/")
 def read_root():
