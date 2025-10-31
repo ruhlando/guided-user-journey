@@ -210,12 +210,19 @@ def answer_from_pdfs(query: str, k: int = 3) -> str:
             
             # Combine the window into a single coherent text block
             final_context = "\n\n---\n\n".join(context_texts)
-            print(f"✅ PDF Service: Created context window from '{source}' to return to agent.")
-            return final_context
+
+            header = f"Context from Document ID: {id} (Source: {source})\n\n"
+
+
+            print(f"✅ PDF Service: Created context window from '{source}' (ID: {id}) to return to agent.")
+            return header + final_context
         else:
             # Fallback for older documents that might not have the chunk_index metadata
             print(f"⚠️ PDF Service: Top result missing 'chunk_index_in_doc'. Returning content as is.")
-            return top_doc.page_content
+
+            header = f"Context from Document ID: {id} (Source: {source})\n\n"
+
+            return header + top_doc.page_content
 
     except Exception as e:
         print(f"🔥 PDF Service Error: {e}")
