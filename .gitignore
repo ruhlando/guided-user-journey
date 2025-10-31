@@ -1,8 +1,7 @@
 .env*
 .venv/
 
-# Ignore helper script
-chromaDB_helper.py
+
 
 # Ignore local database files
 chroma/
