@@ -4,6 +4,7 @@ from fastapi import FastAPI, Request, HTTPException
 from pydantic import BaseModel, Field
 from contextlib import asynccontextmanager
 from typing import Optional, List, Dict, Any
+from fastapi.middleware.cors import CORSMiddleware
 
 # Import the agent creation function and response schema
 from agent_setup import create_etas_agent, ResponseFormat
@@ -53,6 +54,22 @@ app = FastAPI(
     title="ETAS Agent API",
     description="API endpoint for the ETAS document agent",
     lifespan=lifespan
+)
+
+
+# 2. Definiere, welche "Origins" (dein Frontend) erlaubt sind
+origins = [
+    "http://127.0.0.1:5500",  # Die Adresse deines Frontends
+    "http://localhost:5500"  # Sicherheitshalber auch localhost
+]
+
+# 3. Füge die Middleware zu deiner App hinzu
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,       # Erlaube die oben definierten Origins
+    allow_credentials=True,
+    allow_methods=["*"],         # Erlaube alle Methoden (GET, POST, etc.)
+    allow_headers=["*"],         # Erlaube alle Header
 )
 
 
