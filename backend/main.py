@@ -6,9 +6,13 @@ from contextlib import asynccontextmanager
 from typing import Optional, List, Dict, Any
 from fastapi.middleware.cors import CORSMiddleware
 
-# Import the agent creation function and response schema
-from agent_setup import create_etas_agent, ResponseFormat
+# --- Imports from our local files ---
+# We import the agent creation function and ResponseFormat from our new agent.py
+from agent import create_etas_agent, ResponseFormat
 from vector_store_search import search_etas_documents
+
+# --- API Data Models ---
+# These classes define the structure of JSON data for requests and responses.
 
 class ChatRequest(BaseModel):
     """API model for incoming chat requests."""
@@ -37,6 +41,9 @@ class SearchResponse(BaseModel):
     """API model for outgoing search results."""
     results: List[SearchResult]
 
+# --- Application Lifespan ---
+# This function runs when the server starts and stops.
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """
@@ -45,33 +52,39 @@ async def lifespan(app: FastAPI):
     """
     print("Server starting up...")
     # Load the agent instance into the app state
+    # This ensures the agent is loaded only once.
     app.state.agent = create_etas_agent()
     yield
     print("Server shutting down...")
 
 
+# --- FastAPI App Initialization ---
+
 app = FastAPI(
     title="ETAS Agent API",
     description="API endpoint for the ETAS document agent",
-    lifespan=lifespan
+    lifespan=lifespan  # Use the lifespan function defined above
 )
 
+# --- CORS (Cross-Origin Resource Sharing) ---
+# This allows your frontend (e.g., http://127.0.0.1:5500)
+# to make requests to this backend.
 
-# 2. Definiere, welche "Origins" (dein Frontend) erlaubt sind
 origins = [
-    "http://127.0.0.1:5500",  # Die Adresse deines Frontends
-    "http://localhost:5500"  # Sicherheitshalber auch localhost
+    "http://127.0.0.1:5500",  # Your frontend's address
+    "http://localhost:5500"  # Also allow localhost
 ]
 
-# 3. Füge die Middleware zu deiner App hinzu
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,       # Erlaube die oben definierten Origins
+    allow_origins=origins,       # Allow the origins defined above
     allow_credentials=True,
-    allow_methods=["*"],         # Erlaube alle Methoden (GET, POST, etc.)
-    allow_headers=["*"],         # Erlaube alle Header
+    allow_methods=["*"],         # Allow all methods (GET, POST, etc.)
+    allow_headers=["*"],         # Allow all headers
 )
 
+# --- API Endpoints ---
+# These are the "routes" or "URLs" that the server will respond to.
 
 @app.post("/chat", response_model=ChatResponse)
 async def chat_with_agent(request_body: ChatRequest, request: Request):
@@ -98,6 +111,7 @@ async def chat_with_agent(request_body: ChatRequest, request: Request):
         agent_response: ResponseFormat = response.get('structured_response')
         
         if agent_response:
+            # Return the response using the ChatResponse model
             return ChatResponse(
                 helpful_response=agent_response.helpful_response,
                 source_document=agent_response.source_document
@@ -117,11 +131,13 @@ async def direct_search(request_body: SearchRequest):
     with scores, bypassing the LLM agent.
     """
     try:
+        # Call the search function directly
         raw_hits = search_etas_documents(
             query_text=request_body.query, 
             k=request_body.k
         )
         
+        # Format the raw results into the SearchResponse model
         formatted_results: List[SearchResult] = []
         for hit in raw_hits:
             meta = hit.get('meta', {})
@@ -145,5 +161,5 @@ async def direct_search(request_body: SearchRequest):
 
 @app.get("/")
 def read_root():
-    """Health check endpoint."""
+    """Health check endpoint. Tells you if the server is running."""
     return {"status": "ETAS Agent API is online"}
