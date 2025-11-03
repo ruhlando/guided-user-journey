@@ -19,3 +19,5 @@ ergebnisse_valide.json
 ergebnisse_invalide.json
 etas_data_total.json
 gefilterte_daten_erweitert.json
+
+.DS_Store
