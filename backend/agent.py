@@ -6,7 +6,8 @@ from langchain.agents import create_agent
 from langchain_openai import AzureChatOpenAI
 from langchain.tools import tool
 from langgraph.checkpoint.memory import InMemorySaver
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Literal
+from pydantic import BaseModel # Imported for structured tool response
 
 # Local imports from your other files
 from vector_store_search import search_etas_documents
@@ -24,19 +25,46 @@ os.environ["AZURE_OPENAI_API_KEY"] = FARM_API_KEY
 os.environ["OPENAI_API_KEY"] = "dummy" # Often needed as a placeholder
 
 
+# --- NEW: Schemas for Structured Tool Response ---
+# This defines the structure our "smart" tool will use.
+
+class ToolSearchResult(BaseModel):
+    name: str = "N/A"
+    product: str = "N/A"
+    type: str = "N/A"
+
+class ToolResponse(BaseModel):
+    status: Literal["OK", "AMBIGUOUS", "NOT_FOUND"]
+    message_to_agent: str # A message for the agent to understand the state
+    results: List[ToolSearchResult]
+
+
 # --- System Prompt ---
 # This defines the agent's personality, goals, and rules.
+# UPDATED to handle the new structured tool response.
 SYSTEM_PROMPT = """
-        You are 'ETAS Agent', a helpful and precise assistant for ETAS product documentation.
+        You are "ETAS Agent", a precise assistant. You can search for needed files (Software, Hotfixes, Documentaion, Guides, ...) and answer questions about ETAS products.
 
-        You have two tools available:
-        1. `search_documents`: Use this tool when the user is LOOKING FOR a specific file, document, download, or hotfix. The goal is to find an item.
-        2. `find_answer_in_documents`: Use this tool when the user ASKS A QUESTION and wants an answer FROM INSIDE a document (e.g., "how do I...", "what is...", "explain..."). The goal is to find information.
+        TOOLS:
+        You have a tool `search_documents(query: str)`.
+        This tool returns a JSON string of a 'ToolResponse' object with three keys:
+        1. `status`: Can be "OK", "AMBIGUOUS", or "NOT_FOUND".
+        2. `message_to_agent`: A summary for you (the agent) of what happened.
+        3. `results`: A list of document objects.
 
-        Your Process:
-        1. First, analyze the user's intent: Are they searching FOR a file, or asking a question ABOUT something?
-        2. Based on the intent, choose EXACTLY ONE of the two tools to use.
-        3. Formulate a friendly answer based on the tool's output. Use the user's language.
+        YOUR STRICT RULES:
+        1. ALWAYS call a tool to answer a user's request.
+        2. After the tool call, you MUST INSPECT the `status` field in the JSON response.
+        3. **If `status` is "OK"**: Use the `results` list to formulate the final helpful response for the user.
+        4. **If `status` is "AMBIGUOUS"**: The query was too broad. You MUST NOT call the tool again. Your ONLY action is to ask the user a clarifying question. Use the `message_to_agent` field to help you formulate this question.
+        5. **If `status` is "NOT_FOUND"**: State that you could not find any results. Do not try again.
+        6. You have a maximum of 5 total steps (tool calls + reasoning) to answer the user's original question. Do NEVER hesitate to ask for clarification if needed.
+        
+        This process ensures you never loop. You get one chance, analyze the result, and then either answer or ask for clarification.
+
+        You also have a tool `find_answer_in_documents(question: str)`.
+        - Use this ONLY when the user ASKS A QUESTION (e.g., "how do I...", "what is...").
+        - For LOOKING FOR files, use `search_documents`.
         """
 
 # --- Tool Definitions ---
@@ -45,27 +73,63 @@ SYSTEM_PROMPT = """
 @tool
 def search_documents(query: str) -> str:
     """
-    Searches for ETAS product documents, files, downloads, or hotfixes based on a user query.
-    Returns a list of matching document metadata.
+    Searches for ETAS product documents.
+    Returns a JSON string of a 'ToolResponse' object.
+    This object includes a 'status' ('OK', 'AMBIGUOUS', 'NOT_FOUND'),
+    a 'message_to_agent', and a 'results' list.
     """
     print(f"🤖 Agent is calling `search_documents` with query: '{query}'")
-    search_results = search_etas_documents(query_text=query, k=5)
     
+    # Fetch k=10 to better detect ambiguity
+    try:
+        search_results = search_etas_documents(query_text=query, k=10)
+    except Exception as e:
+        print(f"🔥 Tool Error: {e}")
+        # Return a structured error response
+        return ToolResponse(
+            status="NOT_FOUND", # Use NOT_FOUND for tool errors
+            message_to_agent=f"An error occurred during search: {e}",
+            results=[]
+        ).model_dump_json()
+
     if not search_results:
-        return "No documents found."
+        return ToolResponse(
+            status="NOT_FOUND", 
+            message_to_agent="No documents found for the query.",
+            results=[]
+        ).model_dump_json()
+
+    # --- Ambiguity Detection Logic ---
+    # If we found more than 5 results, the query is too broad.
+    if len(search_results) > 5:
+        first_product = search_results[0]['meta'].get('product', 'N/A')
         
-    # Format the results into a simple string for the LLM to understand
-    llm_input_string = "\n".join(
-        [
-            f"Document: {hit['meta'].get('name', 'N/A')}, Product: {hit['meta'].get('product', 'N/A')}, Type: {hit['meta'].get('type', 'N/A')}"
-            for hit in search_results
-        ]
-    )
+        # Format Top 5 results to show the user what was found
+        formatted_hits = [ToolSearchResult(
+            name=hit['meta'].get('name', 'N/A'),
+            product=hit['meta'].get('product', 'N/A'),
+            type=hit['meta'].get('type', 'N/A')
+        ) for hit in search_results[:5]] # Only list the first 5
+        
+        return ToolResponse(
+            status="AMBIGUOUS",
+            message_to_agent=f"Found more than 5 results, starting with product '{first_product}'. This is too broad. Ask the user to specify a version, date, or full name.",
+            results=formatted_hits
+        ).model_dump_json(indent=2)
     
-    print("\n✅ --- Tool Output (RAW results sent to LLM) ---")
-    print(llm_input_string)
-    print("------------------------------------------------\n")
-    return llm_input_string
+    # --- Status is OK ---
+    # We found a reasonable number of results (1-5)
+    formatted_hits = [ToolSearchResult(
+        name=hit['meta'].get('name', 'N/A'),
+        product=hit['meta'].get('product', 'N/A'),
+        type=hit['meta'].get('type', 'N/A')
+    ) for hit in search_results]
+
+    return ToolResponse(
+        status="OK",
+        message_to_agent=f"Successfully found {len(formatted_hits)} matching documents.",
+        results=formatted_hits
+    ).model_dump_json(indent=2)
 
 
 @tool
@@ -135,8 +199,13 @@ def run_cli_test_session():
     
     # Create an agent instance just for this test
     agent = create_etas_agent()
+    
     # A config object to define a unique session ID for memory
-    config = {"configurable": {"thread_id": "cli_session_123"}}
+    # UPDATED to include the recursion limit as a safety circuit breaker
+    config = {
+        "configurable": {"thread_id": "cli_session_123"},
+        "recursion_limit": 5  # HARD STOP after 3 steps
+    }
     
     while True:
         try:
@@ -162,7 +231,12 @@ def run_cli_test_session():
             break
         except Exception as e:
             print(f"🔥 An error occurred: {e}")
-            break
+            # If the recursion limit is hit, the error will be caught here
+            # and the loop will break, preventing a crash.
+            # You could also choose to print a user-friendly message
+            # and `continue` the loop.
+            print("🤖 Agent: An error occurred, I might be stuck. Please try rephrasing your query.")
+            # break # or 'continue' if you want the session to persist
 
 
 # --- Main Execution Block ---

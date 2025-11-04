@@ -98,7 +98,10 @@ async def chat_with_agent(request_body: ChatRequest, request: Request):
         raise HTTPException(status_code=500, detail="Agent not initialized.")
 
     # Configuration for the agent invocation, specifying the session ID
-    config = {"configurable": {"thread_id": request_body.thread_id}}
+    config = {
+        "configurable": {"thread_id": request_body.thread_id},
+        "recursion_limit": 5  # Add the hard stop limit here
+    }
 
     try:
         # Use `ainvoke` for asynchronous execution in an async endpoint
