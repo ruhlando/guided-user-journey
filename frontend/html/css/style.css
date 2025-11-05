@@ -117,7 +117,7 @@ body {
 .chat-icon {
     width: 45px;
     height: 45px;
-    background: rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.774);
     border-radius: 50%;
     display: flex;
     align-items: center;
