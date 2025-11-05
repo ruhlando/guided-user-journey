@@ -6,7 +6,9 @@
 // === Configuration ===
 const CONFIG = {
     // Replace with your actual REST API endpoint
-    API_URL: "http://localhost:5000/api/chat",
+    API_URL: "http://localhost:8001/chat",
+    // Default thread identifier for conversation continuity
+    THREAD_ID: "string",
     
     // API request timeout in milliseconds
     TIMEOUT: 30000,
@@ -26,7 +28,8 @@ const state = {
     messages: [],
     isProcessing: false,
     isWidgetOpen: false,
-    welcomeShown: false
+    welcomeShown: false,
+    threadId: null
 };
 
 // === DOM Elements ===
@@ -46,6 +49,7 @@ const elements = {
  */
 document.addEventListener('DOMContentLoaded', function() {
     initializeElements();
+    initializeThreadId();
     initializeEventListeners();
 });
 
@@ -61,6 +65,21 @@ function initializeElements() {
     elements.loadingIndicator = document.getElementById('loadingIndicator');
     elements.toggleBtn = document.getElementById('chatToggleBtn');
     elements.closeBtn = document.getElementById('chatCloseBtn');
+}
+
+/**
+ * Ensure a persistent thread id exists for the visitor
+ */
+function initializeThreadId() {
+    const cookieThreadId = getCookie('chatThreadId');
+    if (cookieThreadId) {
+        state.threadId = cookieThreadId;
+        return;
+    }
+
+    const generatedThreadId = generateThreadId();
+    state.threadId = generatedThreadId;
+    setCookie('chatThreadId', generatedThreadId, 30);
 }
 
 /**
@@ -198,11 +217,17 @@ function addMessage(text, sender) {
     
     const bubbleDiv = document.createElement('div');
     bubbleDiv.className = 'message-bubble';
-    bubbleDiv.innerHTML = `
-        ${escapeHtml(text)}
-        <span class="timestamp">${timestamp}</span>
-    `;
-    
+
+    const contentDiv = document.createElement('div');
+    contentDiv.className = 'message-content';
+    contentDiv.innerHTML = renderMessageContent(text);
+    bubbleDiv.appendChild(contentDiv);
+
+    const timestampSpan = document.createElement('span');
+    timestampSpan.className = 'timestamp';
+    timestampSpan.textContent = timestamp;
+    bubbleDiv.appendChild(timestampSpan);
+
     messageDiv.appendChild(bubbleDiv);
     elements.chatWindow.appendChild(messageDiv);
 }
@@ -226,8 +251,8 @@ async function callAPI(userMessage) {
                 // 'Authorization': 'Bearer YOUR_TOKEN'
             },
             body: JSON.stringify({
-                message: userMessage,
-                timestamp: new Date().toISOString()
+                query: userMessage,
+                thread_id: state.threadId || CONFIG.THREAD_ID
             }),
             signal: controller.signal
         });
@@ -244,7 +269,19 @@ async function callAPI(userMessage) {
         const data = await response.json();
         
         // Adjust this based on your API's response structure
-        return data.response || data.message || data.text || 'Keine Antwort erhalten.';
+        const helpfulResponse = data.helpful_response || data.response || data.message || data.text || '';
+        const sourceDocument = data.source_document;
+
+        // Combine primary answer with optional source information for display
+        if (!helpfulResponse && !sourceDocument) {
+            return 'Keine Antwort erhalten.';
+        }
+
+        if (helpfulResponse && sourceDocument) {
+            return `${helpfulResponse}\n\nQuelle: ${sourceDocument}`;
+        }
+
+        return helpfulResponse || `Quelle: ${sourceDocument}`;
         
     } catch (error) {
         if (error.name === 'AbortError') {
@@ -252,6 +289,35 @@ async function callAPI(userMessage) {
         }
         throw error;
     }
+}
+
+/**
+ * Create high-entropy identifiers compatible with the API
+ */
+function generateThreadId() {
+    if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+        return window.crypto.randomUUID();
+    }
+
+    return 'thread-' + Math.random().toString(36).slice(2, 10) + '-' + Date.now().toString(36);
+}
+
+function setCookie(name, value, days) {
+    const maxAge = days ? days * 24 * 60 * 60 : 0;
+    const encodedValue = encodeURIComponent(value);
+    const maxAgePart = maxAge ? `; max-age=${maxAge}` : '';
+    document.cookie = `${name}=${encodedValue}; path=/${maxAgePart}`;
+}
+
+function getCookie(name) {
+    const cookies = document.cookie ? document.cookie.split('; ') : [];
+    for (const cookie of cookies) {
+        const [cookieName, ...rest] = cookie.split('=');
+        if (cookieName === name) {
+            return decodeURIComponent(rest.join('='));
+        }
+    }
+    return null;
 }
 
 /**
@@ -327,6 +393,23 @@ function escapeHtml(text) {
     const div = document.createElement('div');
     div.textContent = text;
     return div.innerHTML;
+}
+
+/**
+ * Render message text as sanitized HTML with Markdown support
+ * @param {string} text - Raw message text
+ * @returns {string} - Safe HTML output
+ */
+function renderMessageContent(text) {
+    try {
+        if (window.marked && window.DOMPurify) {
+            const markdownHtml = window.marked.parse(text, { breaks: true });
+            return window.DOMPurify.sanitize(markdownHtml);
+        }
+    } catch (error) {
+        console.warn('Markdown rendering failed, falling back to plain text.', error);
+    }
+    return escapeHtml(text).replace(/\n/g, '<br>');
 }
 
 /**
