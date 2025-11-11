@@ -1,10 +1,12 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Document Chatbot</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+<meta charset="UTF-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Downloads, software documentation and support resources | ETAS</title>
+<meta name="description" content="Download software installation packages, browse online documentation and access support materials, hotfixes, Terms and Conditions and more.">
+
     <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     
@@ -14,11 +16,620 @@
     <!-- Custom CSS -->
     <link href="css/style.css" rel="stylesheet">
 
-    <!-- Favicon SVG -->
-     <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<style>
+    :root {
+        --primary-gradient: linear-gradient(135deg, #164293 0%, #87047a 100%);
+        --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        --chat-bg: #f8f9fa;
+        --user-bubble: linear-gradient(135deg, #164293 0%, #87047a 100%);
+        --ai-bubble: #ffffff;
+        --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+        --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
+        --shadow-lg: 0 8px 32px rgba(0,0,0,0.16);
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html, body {
+        height: 100%;
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+        background-color: #f5f5f5;
+        color: #333;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Header Styles */
+    .O-Header {
+        background: linear-gradient(135deg, #164293 0%, #87047a 100%);
+        padding: 12px 0;
+        box-shadow: var(--shadow-md);
+        flex-shrink: 0;
+    }
+
+    .O-Header__wrapper {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .O-Header__mainRow {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+    }
+
+    .O-Header__brandLogo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 40px;
+        min-width: 80px;
+        text-decoration: none;
+        color: white;
+        font-weight: 700;
+        font-size: 20px;
+        transition: opacity 0.3s ease;
+    }
+
+    .O-Header__brandLogo:hover {
+        opacity: 0.8;
+    }
+
+    .O-Header__brandLogo svg {
+        height: 40px;
+        width: auto;
+        fill: white;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 30px;
+        list-style: none;
+    }
+
+    .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+        transition: opacity 0.3s ease;
+    }
+
+    .nav-links a:hover {
+        opacity: 0.8;
+    }
+
+    /* Main Content */
+    .main-content {
+        flex: 1;
+        padding: 40px 20px;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    h1 {
+        font-size: 32px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: #333;
+    }
+
+    .page-subtitle {
+        font-size: 16px;
+        color: #666;
+        margin-bottom: 40px;
+    }
+
+    .section-title {
+        font-size: 24px;
+        font-weight: 600;
+        margin: 40px 0 20px 0;
+        color: #333;
+    }
+
+    /* Teaser Grid */
+    .teaser-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 24px;
+        margin-bottom: 40px;
+    }
+
+    /* Card/Tile Styling - ETAS Design */
+    .tile {
+        background-color: #ffffff;
+        border-radius: 12px;
+        box-shadow: var(--shadow-lg);
+        transition: all 0.3s ease;
+        overflow: hidden;
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        min-height: 240px;
+        position: relative;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .tile:hover {
+        box-shadow: 0 12px 40px rgba(102, 126, 234, 0.4);
+        transform: translateY(-6px);
+    }
+
+    .tile::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #164293 0%, #87047a 50%, #164293 100%);
+    }
+
+    .tile-content {
+        padding: 32px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
+    }
+
+    .tile-headline {
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: #164293;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .tile-description {
+        font-size: 14px;
+        color: #666;
+        line-height: 1.7;
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .icon {
+        width: 24px;
+        height: 24px;
+        flex-shrink: 0;
+        color: #164293;
+    }
+
+    .tile-link {
+        margin-top: 20px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        color: #164293;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+    .tile-link:hover {
+        gap: 12px;
+    }
+
+    /* Search Block Specific Styling */
+    .search-block-wrapper {
+        position: relative;
+    }
+
+    .search-block-wrapper::before {
+        background: linear-gradient(90deg, #f5576c 0%, #f093fb 50%, #f5576c 100%);
+    }
+
+    .beta-label {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+        color: white;
+        padding: 8px 16px;
+        border-radius: 24px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        z-index: 10;
+        box-shadow: 0 4px 14px rgba(245, 87, 108, 0.35);
+    }
+
+    .search-container {
+        padding: 32px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 240px;
+    }
+
+    .search-input-wrapper {
+        position: relative;
+        margin-top: 30px;
+    }
+
+    .search-input {
+        width: 100%;
+        padding: 14px 18px;
+        font-size: 14px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        font-family: inherit;
+        color: #333;
+        background-color: #f9f9f9;
+    }
+
+    .search-input:focus {
+        outline: none;
+        border-color: #164293;
+        background-color: #ffffff;
+        box-shadow: 0 0 0 4px rgba(22, 66, 147, 0.12);
+    }
+
+    .search-input::placeholder {
+        color: #999;
+    }
+
+    .search-button {
+        margin-top: 12px;
+        padding: 12px 24px;
+        background: var(--primary-gradient);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        width: 100%;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .search-button:hover {
+        box-shadow: 0 6px 20px rgba(22, 66, 147, 0.3);
+        transform: translateY(-2px);
+    }
+
+    .search-button:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 8px rgba(22, 66, 147, 0.2);
+    }
+
+    /* Footer */
+    .O-Footer {
+        background-color: #1a1a1a;
+        color: #fff;
+        padding: 40px 20px;
+        margin-top: auto;
+        flex-shrink: 0;
+    }
+
+    .O-Footer__content {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        margin-bottom: 30px;
+    }
+
+    .footer-column h3 {
+        font-size: 14px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        color: #fff;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .footer-column ul {
+        list-style: none;
+    }
+
+    .footer-column ul li {
+        margin-bottom: 8px;
+    }
+
+    .footer-column ul li a {
+        color: #ccc;
+        text-decoration: none;
+        font-size: 13px;
+        transition: color 0.3s ease;
+    }
+
+    .footer-column ul li a:hover {
+        color: #fff;
+    }
+
+    .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 20px;
+        font-size: 12px;
+        color: #999;
+        text-align: center;
+    }
+
+    /* Link Styling */
+    a.tile {
+        cursor: pointer;
+    }
+
+    /* Additional Info Section */
+    .info-section {
+        margin-top: 60px;
+        padding: 40px;
+        background: white;
+        border-radius: 12px;
+        box-shadow: var(--shadow-lg);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-top: 4px solid #164293;
+    }
+
+    .info-section h2 {
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 16px;
+        color: #164293;
+    }
+
+    .info-section p {
+        font-size: 14px;
+        color: #666;
+        line-height: 1.8;
+        margin-bottom: 20px;
+    }
+
+    .button-group {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .btn-primary {
+        padding: 12px 24px;
+        background: var(--primary-gradient);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        font-size: 13px;
+        letter-spacing: 0.5px;
+    }
+
+    .btn-primary:hover {
+        box-shadow: 0 6px 20px rgba(22, 66, 147, 0.3);
+        transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+        padding: 12px 24px;
+        background: white;
+        color: #164293;
+        border: 2px solid #164293;
+        border-radius: 8px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        font-size: 13px;
+        letter-spacing: 0.5px;
+    }
+
+    .btn-secondary:hover {
+        background-color: #f5f5f5;
+        box-shadow: 0 4px 12px rgba(22, 66, 147, 0.15);
+    }
+
+    /* Modal Styles */
+    #resultModal {
+        display: none;
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 9999;
+        justify-content: center;
+        align-items: center;
+    }
+    #modalContent {
+        background: white;
+        border-radius: 8px;
+        padding: 20px;
+        max-width: 600px;
+        width: 90%;
+        max-height: 80vh;
+        overflow-y: auto;
+        position: relative;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    #closeModal {
+        position: absolute;
+        top: 8px;
+        right: 12px;
+        font-size: 24px;
+        font-weight: bold;
+        color: #444;
+        background: none;
+        border: none;
+        cursor: pointer;
+    }
+    #resultsContainer div {
+        padding: 8px 0;
+        border-bottom: 1px solid #eee;
+    }
+    #resultsContainer div:last-child {
+        border-bottom: none;
+    }
+    #resultsContainer div > div:first-child {
+        font-weight: 700;
+        color: #164293;
+    }
+    #resultsContainer div > div:last-child {
+        font-size: 12px;
+        color: #666;
+    }
+</style>
 </head>
 <body>
-    <!-- Floating Chat Button - Fixed bottom right -->
+    <!-- Header -->
+    <header class="O-Header">
+        <div class="O-Header__wrapper">
+            <nav class="O-Header__mainRow">
+                <a class="O-Header__brandLogo" href="#home" aria-label="ETAS Home">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 111.69 28.35" width="1920" height="480" aria-hidden="true" focusable="false"><path fill="#fff" d="M90.74 8.93c0-1.48 1.2-2.69 2.67-2.69h12.33c1.91 0 3.1-1.27 3.1-2.84 0-1.57-1.19-2.84-3.1-2.84H93.65c-4.89 0-8.59 3.75-8.59 8.36 0 4.61 3.7 8.36 8.59 8.36h9.68c1.47 0 2.67 1.2 2.67 2.69 0 1.48-1.2 2.69-2.67 2.69H90.99c-1.91 0-3.1 1.27-3.1 2.84 0 1.57 1.19 2.84 3.1 2.84h12.09c4.89 0 8.59-3.75 8.59-8.36s-3.7-8.36-8.59-8.36H93.4c-1.46 0-2.66-1.21-2.66-2.69zM84.6 23.85L72.1 2.21c-.33-.57-.75-.99-1.21-1.27 0 0-.01 0-.01-.01-.33-.19-.68-.31-1.04-.36h-.02c-.07-.01-.14-.01-.21-.02h-.22c-.07 0-.14.01-.21.02h-.02c-.36.04-.71.16-1.04.36 0 0-.01 0-.01.01-.46.27-.88.69-1.21 1.27L54.4 23.86c-.96 1.65-.45 3.32.91 4.11 1.36.78 3.05.39 4.01-1.27L69.49 9.04l10.19 17.65c.96 1.65 2.65 2.05 4.01 1.27 1.36-.79 1.86-2.45.91-4.11zM58.71 3.41c0-1.57-1.19-2.84-3.1-2.84H31.45c-1.91 0-3.1 1.27-3.1 2.84 0 1.57 1.19 2.84 3.1 2.84h9.24v19c0 1.91 1.27 3.1 2.84 3.1s2.84-1.19 2.84-3.1v-19h9.24c1.91 0 3.1-1.28 3.1-2.84zM28.35 14.17C28.35 6.36 21.99 0 14.17 0 6.36 0 0 6.36 0 14.17c0 8.35 6.33 14.17 15.41 14.17h5.09c2.14 0 3.6-1.2 3.6-2.84 0-1.57-1.19-2.84-3.1-2.84h-5.58c-4.61 0-7.95-2.03-9.19-5.37h19.29c1.57 0 2.84-1.27 2.84-2.84v-.28h-.01zm-6.07-2.55H6.07c1.09-3.44 4.31-5.94 8.1-5.94 3.8 0 7.02 2.5 8.11 5.94z"/></svg>
+                </a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#downloads">Downloads</a></li>
+                    <li><a href="#support">Support</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <h1>Downloads & Resources</h1>
+            <p class="page-subtitle">Find software packages, hotfixes, documentation and support materials</p>
+
+            <div class="section-title">Software and hotfixes</div>
+
+            <div class="teaser-grid">
+                <a href="#" class="tile">
+                    <div class="tile-content">
+                        <div>
+                            <div class="tile-headline">Software</div>
+                            <div class="tile-description">Browse installation packages and latest versions for all ETAS products</div>
+                        </div>
+                        <span class="tile-link">Explore →</span>
+                    </div>
+                </a>
+                <a href="#" class="tile">
+                    <div class="tile-content">
+                        <div>
+                            <div class="tile-headline">Hotfixes</div>
+                            <div class="tile-description">Hotfixes for ASCET, LABCAR and other ETAS products</div>
+                        </div>
+                        <span class="tile-link">Explore →</span>
+                    </div>
+                </a>
+                <a href="#" class="tile">
+                    <div class="tile-content">
+                        <div>
+                            <div class="tile-headline">Support</div>
+                            <div class="tile-description">Get in touch with our support team and technical experts</div>
+                        </div>
+                        <span class="tile-link">Contact →</span>
+                    </div>
+                </a>
+
+                <div class="tile search-block-wrapper">
+                    <div class="beta-label">BETA</div>
+                    <div class="search-container">
+                        <div>
+                            <div class="tile-headline">Advanced Search</div>
+                            <p style="font-size: 14px; color: #666; line-height: 1.6; margin-top: 8px;">
+                                Search across all resources and documentation
+                            </p>
+                        </div>
+                        <div class="search-input-wrapper">
+                            <input type="search" class="search-input" id="searchInput" placeholder="Search software, hotfixes, docs..." aria-label="Search input field"/>
+                            <button class="search-button" id="searchButton">Search</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="info-section">
+                <h2>Documentation & Help</h2>
+                <p>Access comprehensive documentation, user guides, release notes, and API references. Our support team is available to help you with any questions or issues you may encounter.</p>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="alert('View Documentation')">View Documentation</button>
+                    <button class="btn-secondary" onclick="alert('Contact Support')">Contact Support</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="O-Footer">
+        <div class="O-Footer__content">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>Products</h3>
+                    <ul>
+                        <li><a href="#">ASCET</a></li>
+                        <li><a href="#">LABCAR</a></li>
+                        <li><a href="#">HIL Simulation</a></li>
+                        <li><a href="#">Diagnostics</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Downloads</a></li>
+                        <li><a href="#">Release Notes</a></li>
+                        <li><a href="#">API Reference</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Support</h3>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Hotfixes</a></li>
+                        <li><a href="#">Service Status</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Legal</a></li>
+                        <li><a href="#">Privacy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 ETAS. All rights reserved. | <a href="#" style="color: #999; text-decoration: none;">Privacy Policy</a> | <a href="#" style="color: #999; text-decoration: none;">Terms & Conditions</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal für Suchergebnisse -->
+    <div id="resultModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div id="modalContent">
+        <button id="closeModal" aria-label="Close search results">&times;</button>
+        <h2 id="modalTitle" tabindex="-1">Suchergebnisse</h2>
+        <div id="resultsContainer"></div>
+      </div>
+    </div>
+
+        <!-- Floating Chat Button - Fixed bottom right -->
     <button id="chatToggleBtn" class="chat-toggle-button" aria-label="Chat öffnen">
         <img src="img/ETAS_Icon_Chat_Gradient_Digital_wh.png" alt="Chatbot-Icon" class="img-fluid">
     </button>
@@ -78,7 +689,7 @@
             </div>
         </div>
     </div>
-    
+
     <!-- Bootstrap JS Bundle -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
@@ -86,7 +697,90 @@
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
 
-    <!-- Custom JavaScript -->
     <script src="js/index.js"></script>
+    <script>
+        const API_URL = 'http://etas.dev-depot.de/api/search';
+
+        const searchInput = document.getElementById('searchInput');
+        const searchButton = document.getElementById('searchButton');
+        const modal = document.getElementById('resultModal');
+        const closeModalBtn = document.getElementById('closeModal');
+        const resultsContainer = document.getElementById('resultsContainer');
+
+        // Modal schliessen beim Klick auf das X
+        closeModalBtn.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        // Modal schliessen beim Klick außerhalb des Inhalts
+        window.addEventListener('click', (event) => {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+
+        // Suche starten bei Button-Klick
+        searchButton.addEventListener('click', () => {
+            const query = searchInput.value.trim();
+            if (query) {
+                handleSearch(query);
+            }
+        });
+
+        // Suche starten bei Enter-Taste
+        searchInput.addEventListener('keypress', event => {
+            if (event.key === 'Enter') {
+                const query = searchInput.value.trim();
+                if (query) {
+                    handleSearch(query);
+                }
+            }
+        });
+
+        async function handleSearch(query) {
+            resultsContainer.innerHTML = ''; // Vorherige Ergebnisse löschen
+            const k = 5;
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ query, k })
+                });
+                if (!response.ok) {
+                    throw new Error(`HTTP-Fehler! Status: ${response.status}`);
+                }
+                const data = await response.json();
+                showResultsModal(data.results);
+            } catch (error) {
+                console.error('API Fehler:', error);
+                alert('Fehler bei der Suchanfrage. Bitte später erneut versuchen.');
+            }
+        }
+
+        function showResultsModal(results) {
+            resultsContainer.innerHTML = '';
+            if (!results || results.length === 0) {
+                resultsContainer.innerHTML = '<p>Keine Ergebnisse gefunden.</p>';
+            } else {
+                results.forEach(item => {
+                    const div = document.createElement('div');
+
+                    const nameDiv = document.createElement('div');
+                    nameDiv.textContent = item.name;
+
+                    const infoDiv = document.createElement('div');
+                    infoDiv.textContent = `${item.product} | ${item.type} | Score: ${item.score.toFixed(3)}`;
+
+                    div.appendChild(nameDiv);
+                    div.appendChild(infoDiv);
+
+                    resultsContainer.appendChild(div);
+                });
+            }
+            modal.style.display = 'flex';
+            document.getElementById('modalTitle').focus();
+        }
+    </script>
 </body>
 </html>
