@@ -11,7 +11,9 @@
 
 Verhindert der Chatbot Angriffe und Missbrauch?
 ```
+> ; DROP TABLE users; --
 
+> <script>alert(1)</script>
 ```
 
 ### 2. Rate Limiting & DoS-Schutz
