@@ -74,21 +74,28 @@ def search_documents(query: str) -> str:
     Returns a list of matching document metadata.
     """
     print(f"🤖 Agent is calling `search_documents` with query: '{query}'")
-    search_results = search_etas_documents(query_text=query, k=5)
-    if not search_results:
-        return "No documents found."
+    try:
+        search_results = search_etas_documents(query_text=query, k=5)
+        if not search_results:
+            return "No documents found."
+            
+        llm_input_string = "\n".join(
+            [
+                f"Document: {hit['meta'].get('name', 'N/A')}, Product: {hit['meta'].get('product', 'N/A')}, Type: {hit['meta'].get('type', 'N/A')}"
+                for hit in search_results
+            ]
+        )
         
-    llm_input_string = "\n".join(
-        [
-            f"Document: {hit['meta'].get('name', 'N/A')}, Product: {hit['meta'].get('product', 'N/A')}, Type: {hit['meta'].get('type', 'N/A')}"
-            for hit in search_results
-        ]
-    )
-    
-    print("\n✅ --- Tool Output (RAW results sent to LLM) ---")
-    print(llm_input_string)
-    print("------------------------------------------------\n")
-    return llm_input_string
+        print("\n✅ --- Tool Output (RAW results sent to LLM) ---")
+        print(llm_input_string)
+        print("------------------------------------------------\n")
+        return llm_input_string
+    except Exception as e:
+        print(f"🔥 Tool Error in `search_documents`: {e}")
+        
+        # Give the agent a clear error message instead of failing silently
+        # The agent will then present this message to the user
+        return f"Error during document search: The search could not be performed. Reason: {e}"
 
 
 @tool
@@ -99,7 +106,14 @@ def find_answer_in_documents(question: str) -> str:
     """
     print(f"🤖 Agent is calling `find_answer_in_documents` with question: '{question}'")
     
-    return answer_from_pdfs(query=question)
+    try:
+        return answer_from_pdfs(query=question)
+    except Exception as e:
+        print(f"🔥 Tool Error in `find_answer_in_documents`: {e}")
+        
+        # Give the agent a clear error message instead of failing silently
+        # The agent will then present this message to the user
+        return f"Error during document search: The search could not be performed. Reason: {e}"
 
 # Define response format
 @dataclass
