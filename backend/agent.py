@@ -101,18 +101,6 @@ def find_answer_in_documents(question: str) -> str:
     
     return answer_from_pdfs(query=question)
 
-
-# --- Agent Configuration and Creation ---
-
-# Configure model for LLM Farm
-model = AzureChatOpenAI(
-    api_version="2024-08-01-preview",
-    azure_endpoint="https://aoai-farm.bosch-temp.com/api/",
-    azure_deployment="askbosch-prod-farm-openai-gpt-4o-mini-2024-07-18",
-    api_key=FARM_API_KEY,
-    temperature=0
-)
-
 # Define response format
 @dataclass
 class ResponseFormat:
@@ -120,40 +108,53 @@ class ResponseFormat:
     helpful_response: str
     source_document: str | None = None
 
-# Set up memory
-checkpointer = InMemorySaver()
 
-# Create agent
-agent = create_agent(
-    model=model,
-    system_prompt=SYSTEM_PROMPT,
-    tools=[search_documents, find_answer_in_documents],
-    response_format=ResponseFormat,
-    checkpointer=checkpointer
-)
+def create_etas_agent():
+    """Creates and returns a configured ETAS Agent instance."""
+    
+    # Configure model for LLM Farm
+    model = AzureChatOpenAI(
+        api_version="2024-08-01-preview",
+        azure_endpoint="https://aoai-farm.bosch-temp.com/api/",
+        azure_deployment="askbosch-prod-farm-openai-gpt-4o-mini-2024-07-18",
+        api_key=FARM_API_KEY,
+        temperature=0
+    )
+
+    # Set up memory
+    checkpointer = InMemorySaver()
+
+    # Create agent
+    agent = create_agent(
+        model=model,
+        system_prompt=SYSTEM_PROMPT,
+        tools=[search_documents, find_answer_in_documents],
+        response_format=ResponseFormat,
+        checkpointer=checkpointer
+    )
+
+    return agent
 
 
-# --- Run agent --- 
-
+# --- CLI Run mode ---
 if __name__ == "__main__":
     print("🚀 Starting ETAS Agent with multi-tool capabilities...")
     print("👉 Type 'exit' or 'quit' to end the conversation.")
     
     config = {"configurable": {"thread_id": "session_12345"}}
-    
+    agent = create_etas_agent()  # <-- call factory function here
+
     while True:
         try:
             user_input = input("\n👤 You: ")
-            
             if user_input.lower() in ["exit", "quit"]:
                 print("👋 Goodbye!")
                 break
-            
+
             response = agent.invoke(
                 {"messages": [{"role": "user", "content": user_input}]},
                 config=config
             )
-            
             agent_response = response.get('structured_response')
             if agent_response:
                 print(f"🤖 Agent: {agent_response.helpful_response}")
