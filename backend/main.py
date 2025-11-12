@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 # --- Imports from our local files ---
 # We import the agent creation function and ResponseFormat from our new agent.py
-from agent import create_etas_agent, ResponseFormat
+from agent import create_agent, ResponseFormat
 from vector_store_search import search_etas_documents
 
 # --- API Data Models ---
@@ -53,7 +53,7 @@ async def lifespan(app: FastAPI):
     print("Server starting up...")
     # Load the agent instance into the app state
     # This ensures the agent is loaded only once.
-    app.state.agent = create_etas_agent()
+    app.state.agent = create_agent()
     yield
     print("Server shutting down...")
 
