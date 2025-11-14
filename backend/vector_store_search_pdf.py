@@ -43,6 +43,7 @@ PDF_FOLDER = "./faq_downloads"
 CHROMA_HOST = "localhost"
 CHROMA_PORT = 8000
 COLLECTION_NAME = "pdf_collection"
+DB_PATH = "./chroma_db"  # For local persistent ChromaDB (if used)
 # --- END CONFIGURATION ---
 
 
@@ -97,6 +98,20 @@ def get_vector_store() -> Optional[Chroma]:
     except Exception as e:
         print(f"ERROR: Connection to ChromaDB on {CHROMA_HOST}:{CHROMA_PORT} failed.")
         return None
+
+# ==============================================================================
+# === USE THIS FUNCTION FOR LOCAL CHROMA DB!(CHECK! DB_PATH=...) ===
+# ==============================================================================
+
+#ef get_vector_store() -> Optional[Chroma]:
+#    print(f"[Info] Connecting to ChromaDB on {DB_PATH}...")
+#   try:
+#       chroma_client = chromadb.PersistentClient(path=DB_PATH)
+#       chroma_client.heartbeat()
+#   except Exception as e:
+#       print(f"ERROR: Connection to ChromaDB on {DB_PATH}failed.")
+#       return None
+
 
     embeddings = LLMFarmEmbeddings(client=client, deployment_name=EMB_DEPLOYMENT, api_version=API_VERSION)
     vector_store = Chroma(

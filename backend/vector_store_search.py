@@ -24,6 +24,7 @@ CHROMA_HOST = "localhost"
 CHROMA_PORT = 8000
 COLLECTION_NAME = os.getenv("COLLECTION", "etas_docs")
 BATCH_SIZE = int(os.getenv("BATCH_SIZE", "128"))
+DB_PATH = "./chroma_db"  # For local persistent ChromaDB (if used)
 # ==========================
 
 # Initialize clients once and reuse them
@@ -33,6 +34,10 @@ client = OpenAI(
     default_headers={"genaiplatform-farm-subscription-key": FARM_API_KEY},
 )
 chroma_client = chromadb.HttpClient(host=CHROMA_HOST, port=CHROMA_PORT)
+# ==============================================================================
+# === USE THIS FOR LOCAL CHROMA DB!(CHECK! DB_PATH=...) ===
+# ==============================================================================
+#chroma_client = chromadb.PersistentClient(path=DB_PATH)
 collection = chroma_client.get_or_create_collection(
     name=COLLECTION_NAME,
     metadata={"hnsw:space": "cosine"},
