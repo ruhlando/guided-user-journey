@@ -92,35 +92,48 @@ async def chat_with_agent(request_body: ChatRequest, request: Request):
     Main chat endpoint. Receives a user query and returns the agent's response.
     """
     
-    # Retrieve the globally loaded agent from the app state
     agent = request.app.state.agent
     if not agent:
         raise HTTPException(status_code=500, detail="Agent not initialized.")
 
-    # Configuration for the agent invocation, specifying the session ID
     config = {
         "configurable": {"thread_id": request_body.thread_id},
-        "recursion_limit": 5  # Add the hard stop limit here
+        "recursion_limit": 5
     }
 
     try:
-        # Use `ainvoke` for asynchronous execution in an async endpoint
+        # We must wrap the user message as a HumanMessage object
+        from langchain_core.messages import HumanMessage, AIMessage
+
+        # Use `ainvoke` for asynchronous execution
         response = await agent.ainvoke(
-            {"messages": [{"role": "user", "content": request_body.query}]},
+            {"messages": [HumanMessage(content=request_body.query)]},
             config=config
         )
         
-        # Extract the structured response object
-        agent_response: ResponseFormat = response.get('structured_response')
+        # The final response is the last message in the list
+        final_message: AIMessage = response['messages'][-1]
         
-        if agent_response:
-            # Return the response using the ChatResponse model
+        # If the last message is a tool call, something went wrong
+        if final_message.tool_calls:
+            raise HTTPException(status_code=500, detail="Agent stopped unexpectedly at tool call.")
+
+        # Extract the structured response
+        agent_response: ResponseFormat = final_message.additional_kwargs.get("parsed")
+        
+        if agent_response and isinstance(agent_response, ResponseFormat):
             return ChatResponse(
                 helpful_response=agent_response.helpful_response,
                 source_document=agent_response.source_document
             )
         else:
-            # Fallback if the structured_response is not in the expected format
+            # Fallback if the structured response is missing
+            # Possibly a general response ("I can't help")
+            if final_message.content and isinstance(final_message.content, str):
+                 return ChatResponse(
+                    helpful_response=final_message.content,
+                    source_document=None
+                )
             raise HTTPException(status_code=500, detail="Invalid response structure from agent.")
 
     except Exception as e:

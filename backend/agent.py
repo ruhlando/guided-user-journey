@@ -2,10 +2,14 @@
 
 import os
 from dataclasses import dataclass
-from langchain.agents import create_agent
+from typing import TypedDict, Annotated, Sequence
+import operator
+from langchain_core.messages import BaseMessage, HumanMessage, AIMessage
 from langchain_openai import AzureChatOpenAI
 from langchain.tools import tool
-from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.graph import StateGraph, END
+from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
+from langgraph.prebuilt import ToolNode
 
 from vector_store_search import search_etas_documents
 from vector_store_search_pdf import answer_from_pdfs
@@ -123,31 +127,90 @@ class ResponseFormat:
     source_document: str | None = None
 
 
-def create_etas_agent():
-    """Creates and returns a configured ETAS Agent instance."""
+# ==============================================================================
+# === NEW LANGGRAPH AGENT DEFINITION (replaces create_agent) ===
+# ==============================================================================
+
+#    Define the "State" of the agent.
+#    This is the memory that is passed between steps.
+class AgentState(TypedDict):
+    # 'messages' contains the entire conversation history.
+    # operator.add ensures that new messages are appended instead of overwritten.
+    messages: Annotated[Sequence[BaseMessage], operator.add]
+
+#  Define the logic nodes of the graph
+
+def call_model(state: AgentState, model: AzureChatOpenAI):
+    """Calls the LLM and returns its response."""
+    messages = state['messages']
     
-    # Configure model for LLM Farm
+    # Bind the tools to the model
+    model_with_tools = model.bind_tools([search_documents, find_answer_in_documents])
+    
+    # Invoke the model. The model decides whether to respond or call a tool.
+    response = model_with_tools.invoke(messages)
+    
+    # Add the model's response to the history
+    return {"messages": [response]}
+
+def should_continue(state: AgentState) -> str:
+    """
+    Decides whether the agent is finished or needs to call a tool.
+    """
+    last_message = state['messages'][-1]
+    # If the last message has no tool calls, we are done.
+    if not last_message.tool_calls:
+        return END
+    # Otherwise, we call the tools.
+    else:
+        return "call_tool"
+
+def create_etas_agent():
+    """Creates the LangGraph agent, compiles it, and returns it."""
+    
+    # Define the tools
+    tools = [search_documents, find_answer_in_documents]
+    tool_node = ToolNode(tools)
+
+    # Define the model
     model = AzureChatOpenAI(
         api_version="2024-08-01-preview",
         azure_endpoint="https://aoai-farm.bosch-temp.com/api/",
         azure_deployment="askbosch-prod-farm-openai-gpt-4o-mini-2024-07-18",
         api_key=FARM_API_KEY,
         temperature=0
+    ).with_structured_output(ResponseFormat, include_raw=True) # <-- Important for the API
+
+    # Define the graph
+    graph_builder = StateGraph(AgentState)
+
+    # Add the system prompt (will be prepended to every call)
+    graph_builder.add_node("agent", lambda state: call_model(state, model))
+    graph_builder.add_node("call_tool", tool_node)
+
+    # Define the edges of the graph
+    graph_builder.set_entry_point("agent")
+
+    # Define the "conditional" edge:
+    # After the "agent" node, call "should_continue" to decide:
+    # Either go to "call_tool" (if tools were called) or to END (if finished).
+    graph_builder.add_conditional_edges(
+        "agent",
+        should_continue,
+        {
+            "call_tool": "call_tool",
+            END: END
+        }
     )
+    
+    # The tool node always leads back to the agent node to process the result
+    graph_builder.add_edge("call_tool", "agent")
 
-    # Set up memory
-    checkpointer = InMemorySaver()
+    checkpointer = AsyncSqliteSaver.from_conn_string("agent_state.sqlite")
 
-    # Create agent
-    agent = create_agent(
-        model=model,
-        system_prompt=SYSTEM_PROMPT,
-        tools=[search_documents, find_answer_in_documents],
-        response_format=ResponseFormat,
-        checkpointer=checkpointer
-    )
-
-    return agent
+    agent_graph = graph_builder.compile(checkpointer=checkpointer)
+    
+    return agent_graph
 
 
 # --- CLI Run mode ---
