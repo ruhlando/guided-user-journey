@@ -10,6 +10,7 @@ from langchain.tools import tool
 from langgraph.graph import StateGraph, END
 from langgraph.checkpoint.sqlite.aio import AsyncSqliteSaver
 from langgraph.prebuilt import ToolNode
+import asyncio
 
 from vector_store_search import search_etas_documents
 from vector_store_search_pdf import answer_from_pdfs
@@ -165,7 +166,7 @@ def should_continue(state: AgentState) -> str:
     else:
         return "call_tool"
 
-def create_etas_agent():
+async def create_etas_agent():
     """Creates the LangGraph agent, compiles it, and returns it."""
     
     # Define the tools
@@ -179,21 +180,14 @@ def create_etas_agent():
         azure_deployment="askbosch-prod-farm-openai-gpt-4o-mini-2024-07-18",
         api_key=FARM_API_KEY,
         temperature=0
-    ).with_structured_output(ResponseFormat, include_raw=True) # <-- Important for the API
+    ).with_structured_output(ResponseFormat, include_raw=True)
 
     # Define the graph
     graph_builder = StateGraph(AgentState)
 
-    # Add the system prompt (will be prepended to every call)
     graph_builder.add_node("agent", lambda state: call_model(state, model))
     graph_builder.add_node("call_tool", tool_node)
-
-    # Define the edges of the graph
     graph_builder.set_entry_point("agent")
-
-    # Define the "conditional" edge:
-    # After the "agent" node, call "should_continue" to decide:
-    # Either go to "call_tool" (if tools were called) or to END (if finished).
     graph_builder.add_conditional_edges(
         "agent",
         should_continue,
@@ -202,24 +196,27 @@ def create_etas_agent():
             END: END
         }
     )
-    
-    # The tool node always leads back to the agent node to process the result
     graph_builder.add_edge("call_tool", "agent")
 
-    checkpointer = AsyncSqliteSaver.from_conn_string("agent_state.sqlite")
+    # Compile the graph with an async SQLite checkpointer
+    async with AsyncSqliteSaver.from_conn_string("agent_state.sqlite") as checkpointer:
+        
+        agent_graph = graph_builder.compile(checkpointer=checkpointer)
+        
+        return agent_graph
 
-    agent_graph = graph_builder.compile(checkpointer=checkpointer)
-    
-    return agent_graph
 
-
-# --- CLI Run mode ---
-if __name__ == "__main__":
+# --- ASYNC CLI Run mode ---
+async def run_cli():
+    """Asynchronous main function for CLI mode."""
     print("🚀 Starting ETAS Agent with multi-tool capabilities...")
     print("👉 Type 'exit' or 'quit' to end the conversation.")
     
-    config = {"configurable": {"thread_id": "session_12345"}}
-    agent = create_etas_agent()  # <-- call factory function here
+    config = {"configurable": {"thread_id": "cli_session_12345"}}
+    
+    agent = await create_etas_agent()
+
+    from langchain_core.messages import HumanMessage, AIMessage
 
     while True:
         try:
@@ -227,14 +224,29 @@ if __name__ == "__main__":
             if user_input.lower() in ["exit", "quit"]:
                 print("👋 Goodbye!")
                 break
-
-            response = agent.invoke(
-                {"messages": [{"role": "user", "content": user_input}]},
+            
+            # Use ainvoke for asynchronous execution (required for async checkpointer)
+            response = await agent.ainvoke(
+                {"messages": [HumanMessage(content=user_input)]},
                 config=config
             )
-            agent_response = response.get('structured_response')
-            if agent_response:
+            
+            # Process the final response
+            final_message: AIMessage = response['messages'][-1]
+            
+            if final_message.tool_calls:
+                print("🔥 Agent Error: Agent stopped at tool call, this shouldn't happen.")
+                continue
+
+            agent_response: ResponseFormat = final_message.additional_kwargs.get("parsed")
+            
+            if agent_response and isinstance(agent_response, ResponseFormat):
                 print(f"🤖 Agent: {agent_response.helpful_response}")
+            
+            elif final_message.content and isinstance(final_message.content, str):
+                print(f"🤖 Agent: {final_message.content}")
+            else:
+                print("🔥 Agent Error: Invalid response structure.")
 
         except KeyboardInterrupt:
             print("\n👋 Goodbye!")
@@ -242,3 +254,6 @@ if __name__ == "__main__":
         except Exception as e:
             print(f"🔥 An error occurred: {e}")
             break
+
+if __name__ == "__main__":
+    asyncio.run(run_cli())

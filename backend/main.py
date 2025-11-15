@@ -53,7 +53,7 @@ async def lifespan(app: FastAPI):
     print("Server starting up...")
     # Load the agent instance into the app state
     # This ensures the agent is loaded only once.
-    app.state.agent = create_etas_agent()
+    app.state.agent = await create_etas_agent()
     yield
     print("Server shutting down...")
 
