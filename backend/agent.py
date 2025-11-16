@@ -73,14 +73,16 @@ SYSTEM_PROMPT = """
 
 # Tool 1: Searches for document metadata
 @tool
-def search_documents(query: str) -> str:
+async def search_documents(query: str) -> str:
     """
     Searches for ETAS product documents, files, downloads, or hotfixes based on a user query.
     Returns a list of matching document metadata.
     """
     print(f"🤖 Agent is calling `search_documents` with query: '{query}'")
     try:
-        search_results = search_etas_documents(query_text=query, k=5)
+        # Call the async search function
+        search_results = await search_etas_documents(query_text=query, k=5)
+        
         if not search_results:
             return "No documents found."
             
@@ -97,14 +99,11 @@ def search_documents(query: str) -> str:
         return llm_input_string
     except Exception as e:
         print(f"🔥 Tool Error in `search_documents`: {e}")
-        
-        # Give the agent a clear error message instead of failing silently
-        # The agent will then present this message to the user
         return f"Error during document search: The search could not be performed. Reason: {e}"
 
 
 @tool
-def find_answer_in_documents(question: str) -> str:
+async def find_answer_in_documents(question: str) -> str:
     """
     Searches inside all available PDF documents (like FAQs and manuals) to find a direct answer to a user's question.
     Returns relevant text passages that contain the answer.
@@ -112,7 +111,7 @@ def find_answer_in_documents(question: str) -> str:
     print(f"🤖 Agent is calling `find_answer_in_documents` with question: '{question}'")
     
     try:
-        return answer_from_pdfs(query=question)
+        return await answer_from_pdfs(query=question)
     except Exception as e:
         print(f"🔥 Tool Error in `find_answer_in_documents`: {e}")
         
@@ -141,10 +140,38 @@ class AgentState(TypedDict):
 
 #  Define the logic nodes of the graph
 
-def call_model(state: AgentState, model: AzureChatOpenAI):
-    """Calls the LLM and returns its response."""
+#def call_model(state: AgentState, model: AzureChatOpenAI):
+#    """Calls the LLM and returns its response."""
+#    messages = state['messages']
+#    
+#    # Bind the tools to the model
+#    model_with_tools = model.bind_tools([search_documents, find_answer_in_documents])
+#    
+#    # Invoke the model. The model decides whether to respond or call a tool.
+#    response = model_with_tools.invoke(messages)
+#    
+    # Add the model's response to the history
+#    return {"messages": [response]}
+
+def call_model(state: AgentState):
+    """
+    Calls the LLM and returns its response.
+    The model is instantiated HERE to ensure thread-safety.
+    """
     messages = state['messages']
     
+    try:
+        model = AzureChatOpenAI(
+            api_version="2024-08-01-preview",
+            azure_endpoint="https://aoai-farm.bosch-temp.com/api/",
+            azure_deployment="askbosch-prod-farm-openai-gpt-4o-mini-2024-07-18",
+            api_key=FARM_API_KEY,
+            temperature=0
+        ).with_structured_output(ResponseFormat, include_raw=True)
+    except Exception as e:
+        print(f"🔥 Failed to create AzureChatOpenAI client in call_model: {e}")
+        return {"messages": [AIMessage(content=f"Error creating LLM: {e}")]}
+
     # Bind the tools to the model
     model_with_tools = model.bind_tools([search_documents, find_answer_in_documents])
     
@@ -173,19 +200,11 @@ async def create_etas_agent():
     tools = [search_documents, find_answer_in_documents]
     tool_node = ToolNode(tools)
 
-    # Define the model
-    model = AzureChatOpenAI(
-        api_version="2024-08-01-preview",
-        azure_endpoint="https://aoai-farm.bosch-temp.com/api/",
-        azure_deployment="askbosch-prod-farm-openai-gpt-4o-mini-2024-07-18",
-        api_key=FARM_API_KEY,
-        temperature=0
-    ).with_structured_output(ResponseFormat, include_raw=True)
-
     # Define the graph
     graph_builder = StateGraph(AgentState)
 
-    graph_builder.add_node("agent", lambda state: call_model(state, model))
+    graph_builder.add_node("agent", call_model)
+    
     graph_builder.add_node("call_tool", tool_node)
     graph_builder.set_entry_point("agent")
     graph_builder.add_conditional_edges(
@@ -199,12 +218,13 @@ async def create_etas_agent():
     graph_builder.add_edge("call_tool", "agent")
 
     # Compile the graph with an async SQLite checkpointer
-    async with AsyncSqliteSaver.from_conn_string("agent_state.sqlite") as checkpointer:
+    #async with AsyncSqliteSaver.from_conn_string("agent_state.sqlite") as checkpointer:
         
-        agent_graph = graph_builder.compile(checkpointer=checkpointer)
+    #    agent_graph = graph_builder.compile(checkpointer=checkpointer)
         
-        return agent_graph
-
+    #    return agent_graph
+    agent_graph = graph_builder.compile()
+    return agent_graph
 
 # --- ASYNC CLI Run mode ---
 async def run_cli():

@@ -2,12 +2,13 @@
 
 import os
 import chromadb
-import time
+import asyncio
 import random
 import json
 import argparse
 from typing import List, Optional
 from dotenv import load_dotenv
+
 
 # LangChain Imports
 from langchain_core.embeddings import Embeddings
@@ -17,8 +18,8 @@ from langchain_community.document_loaders import PyMuPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
 # OpenAI SDK for LLM Farm
-from openai import OpenAI
-
+from openai import AsyncOpenAI
+from chromadb import AsyncHttpClient
 
 # ========= CONFIGURATION =========
 load_dotenv()
@@ -33,11 +34,11 @@ EMB_DEPLOYMENT = "askbosch-prod-farm-openai-text-embedding-3-small"
 API_VERSION = "2024-10-21"
 
 # OpenAI SDK client (uses base_url + custom header for the farm key)
-client = OpenAI(
-    api_key="dummy",
-    base_url=EMB_BASE_URL,
-    default_headers={"genaiplatform-farm-subscription-key": FARM_API_KEY},
-)
+#client = OpenAI(
+#    api_key="dummy",
+#    base_url=EMB_BASE_URL,
+#    default_headers={"genaiplatform-farm-subscription-key": FARM_API_KEY},
+#)
 
 PDF_FOLDER = "./faq_downloads"
 CHROMA_HOST = "localhost"
@@ -45,6 +46,7 @@ CHROMA_PORT = 8000
 COLLECTION_NAME = "pdf_collection"
 DB_PATH = "./chroma_db"  # For local persistent ChromaDB (if used)
 # --- END CONFIGURATION ---
+
 
 
 class LLMFarmEmbeddings(Embeddings):
@@ -60,10 +62,16 @@ class LLMFarmEmbeddings(Embeddings):
         print("✅ LLMFarmEmbeddings wrapper initialized.")
 
     def embed_documents(self, texts: List[str]) -> List[List[float]]:
+        raise NotImplementedError("Use aembed_documents instead")
+
+    def embed_query(self, text: str) -> List[float]:
+        raise NotImplementedError("Use aembed_query instead")
+
+    async def aembed_documents(self, texts: List[str]) -> List[List[float]]:
         print(f"🧠 (LLM Farm) Requesting embeddings for batch of {len(texts)} text(s)...")
         for attempt in range(self.max_retries):
             try:
-                resp = self.client.embeddings.create(
+                resp = await self.client.embeddings.create(
                     input=texts,
                     model=self.deployment_name,
                     extra_query={"api-version": self.api_version},
@@ -81,20 +89,19 @@ class LLMFarmEmbeddings(Embeddings):
                     raise
                 backoff = min(4.0, 1.0 * (2**attempt)) + random.uniform(0, 0.25)
                 print(f"🌩️ (LLM Farm) Retry in {backoff:.1f}s (Attempt {attempt+1}/{self.max_retries}): {e}")
-                time.sleep(backoff)
+                await asyncio.sleep(backoff)
         return []
-
-    def embed_query(self, text: str) -> List[float]:
+    
+    async def aembed_query(self, text: str) -> List[float]:
         print("🧠 (LLM Farm) Requesting embedding for single search query...")
-        embeddings_list = self.embed_documents([text])
+        embeddings_list = await self.embed_documents([text])
         return embeddings_list[0]
 
-
-def get_vector_store() -> Optional[Chroma]:
+async def get_vector_store() -> Optional[Chroma]:
     print(f"[Info] Connecting to ChromaDB on {CHROMA_HOST}:{CHROMA_PORT}...")
     try:
-        chroma_client = chromadb.HttpClient(host=CHROMA_HOST, port=CHROMA_PORT)
-        chroma_client.heartbeat()
+        chroma_client = chromadb.AsyncHttpClient(host=CHROMA_HOST, port=CHROMA_PORT)
+        await chroma_client.heartbeat()
     except Exception as e:
         print(f"ERROR: Connection to ChromaDB on {CHROMA_HOST}:{CHROMA_PORT} failed.")
         return None
@@ -111,15 +118,27 @@ def get_vector_store() -> Optional[Chroma]:
 #   except Exception as e:
 #       print(f"ERROR: Connection to ChromaDB on {DB_PATH}failed.")
 #       return None
-
+    try:
+        client = AsyncOpenAI(
+            api_key="dummy",
+            base_url=EMB_BASE_URL,
+            default_headers={"genaiplatform-farm-subscription-key": FARM_API_KEY},
+        )
+    except Exception as e:
+        print(f"🔥 Failed to create OpenAI client in get_vector_store: {e}")
+        return None
 
     embeddings = LLMFarmEmbeddings(client=client, deployment_name=EMB_DEPLOYMENT, api_version=API_VERSION)
+
+    sync_chroma_client = chromadb.HttpClient(host=CHROMA_HOST, port=CHROMA_PORT) 
     vector_store = Chroma(
-        client=chroma_client,
+        client=sync_chroma_client,
         collection_name=COLLECTION_NAME,
         embedding_function=embeddings,
     )
+    vector_store._client = chroma_client  # Use the async client
     print(f"[Info] Successfully connected to collection: '{COLLECTION_NAME}'")
+
     return vector_store
 
 def process_folder_and_store_batchwise(pdf_folder_path: str):
@@ -186,7 +205,7 @@ def query_database(query_text: str, k: int, where_str: Optional[str]):
 # === NEW FUNCTION FOR AGENT INTEGRATION ===
 # ==============================================================================
 
-def answer_from_pdfs(query: str, k: int = 3) -> str:
+async def answer_from_pdfs(query: str, k: int = 3) -> str:
     """
     This is the main function for the agent to call.
     It takes a user's question, performs the search, builds a context
@@ -194,13 +213,13 @@ def answer_from_pdfs(query: str, k: int = 3) -> str:
     """
     print(f"📄 PDF Service: Received query '{query}'. Starting search...")
     
-    vector_store = get_vector_store()
+    vector_store = await get_vector_store()
     if vector_store is None:
         return "Error: Could not connect to the PDF vector database."
 
     try:
         # Step 1: Retrieve the most relevant documents
-        initial_results: List[Document] = vector_store.similarity_search(query=query, k=k)
+        initial_results: List[Document] = await vector_store.asimilarity_search(query=query, k=k)
         if not initial_results:
             return "No relevant information was found in the documents for this query."
 
@@ -214,10 +233,10 @@ def answer_from_pdfs(query: str, k: int = 3) -> str:
         context_texts = []
         
         if source is not None and chunk_index is not None:
-            collection = vector_store._collection
+            collection = await vector_store._collection
             # Build a window of [-1, 0, +1] chunks around the best match
             for i in range(chunk_index - 1, chunk_index + 2):
-                chunk_data = collection.get(
+                chunk_data = await collection.get(
                     where={"$and": [{"source": {"$eq": source}}, {"chunk_index_in_doc": {"$eq": i}}]}
                 )
                 if chunk_data['documents']:

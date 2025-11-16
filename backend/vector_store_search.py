@@ -3,11 +3,13 @@
 import os
 import json
 import time
+import asyncio
 import random
 import chromadb
-from openai import OpenAI
+from openai import AsyncOpenAI
 import argparse
 import dotenv
+from chromadb.config import Settings
 
 dotenv.load_dotenv()
 
@@ -28,30 +30,39 @@ DB_PATH = "./chroma_db"  # For local persistent ChromaDB (if used)
 # ==========================
 
 # Initialize clients once and reuse them
-client = OpenAI(
-    api_key="dummy",
-    base_url=EMB_BASE_URL,
-    default_headers={"genaiplatform-farm-subscription-key": FARM_API_KEY},
-)
-chroma_client = chromadb.HttpClient(host=CHROMA_HOST, port=CHROMA_PORT)
+#client = OpenAI(
+#    api_key="dummy",
+#    base_url=EMB_BASE_URL,
+#    default_headers={"genaiplatform-farm-subscription-key": FARM_API_KEY},
+#)
+#chroma_client = chromadb.HttpClient(host=CHROMA_HOST, port=CHROMA_PORT)
 # ==============================================================================
 # === USE THIS FOR LOCAL CHROMA DB!(CHECK! DB_PATH=...) ===
 # ==============================================================================
 #chroma_client = chromadb.PersistentClient(path=DB_PATH)
-collection = chroma_client.get_or_create_collection(
-    name=COLLECTION_NAME,
-    metadata={"hnsw:space": "cosine"},
-)
+#collection = chroma_client.get_or_create_collection(
+#    name=COLLECTION_NAME,
+#    metadata={"hnsw:space": "cosine"},
+#)
 
-print("✅ Vector Store Service Initialized.")
-print(f"📦 Chroma Collection '{COLLECTION_NAME}' ready with {collection.count()} documents.")
+print("✅ Vector Store Service (Module Loaded). Clients will be created on-demand.")
 
-def embed_texts(texts, max_retries=3):
+
+async def embed_texts(texts, max_retries=3):
     """Embeddings via LLM Farm using the OpenAI SDK (Azure-style)."""
+    try:
+        client = AsyncOpenAI(
+            api_key="dummy",
+            base_url=EMB_BASE_URL,
+            default_headers={"genaiplatform-farm-subscription-key": FARM_API_KEY},
+        )
+    except Exception as e:
+        print(f"🔥 Failed to create OpenAI client in embed_texts: {e}")
+        raise
     print(f"🧠 Requesting embeddings for batch of {len(texts)} text(s)...")
     for attempt in range(max_retries):
         try:
-            resp = client.embeddings.create(
+            resp = await client.embeddings.create(
                 input=texts,
                 model=EMB_DEPLOYMENT,
                 extra_query={"api-version": API_VERSION},
@@ -68,18 +79,56 @@ def embed_texts(texts, max_retries=3):
                 raise
             backoff = min(4.0, 1.0 * (2 ** attempt)) + random.uniform(0, 0.25)
             print(f"🌩️ Retry in {backoff:.1f}s (attempt {attempt+1}/{max_retries}): {e}")
-            time.sleep(backoff)
+            await asyncio.sleep(backoff)
 
-def search_etas_documents(query_text: str, k: int = 5, where: dict = None) -> list[dict]:
+async def get_chroma_collection():
+    """
+    Helper function to connect to ChromaDB on-demand.
+    Ensures thread-safety for async execution.
+    """
+
+    client_settings = Settings(
+            anonymized_telemetry=False
+        )
+
+    try:
+        chroma_client = chromadb.AsyncHttpClient(
+            host=CHROMA_HOST,
+            port=CHROMA_PORT,
+            settings=client_settings
+            )
+        #Test connection
+        await chroma_client.heartbeat() 
+
+        collection = await chroma_client.get_or_create_collection(
+            name=COLLECTION_NAME,
+            metadata={"hnsw:space": "cosine"},
+        )
+        return collection
+    except Exception as e:
+        print(f"🔥 Failed to connect to ChromaDB ({CHROMA_HOST}:{CHROMA_PORT}): {e}")
+        # Re-raise the exception so the caller (e.g., the agent) knows it failed
+        raise ConnectionError(f"Failed to connect to ChromaDB: {e}")
+
+async def search_etas_documents(query_text: str, k: int = 5, where: dict = None) -> list[dict]:
     """
     Performs a semantic search in the ChromaDB for ETAS documents.
     Returns a list of search result dictionaries.
     """
+
+    try:
+        # Get a fresh collection object for this thread
+        collection = await get_chroma_collection()
+    except Exception as e:
+        print(f"🔥 search_etas_documents failed to connect: {e}")
+        # Return a clear error message to the agent
+        return [{"id": "error", "score": 0, "document": str(e), "meta": {"name": "ChromaDB Connection Error"}}]
+
     print(f"🔎 Searching for: {query_text!r} (k={k}, where={where})")
     print(f"🧠 Embedding query...")
-    q_emb = embed_texts([query_text])[0]
+    q_emb = (await embed_texts([query_text]))[0]
     
-    res = collection.query(
+    res = await collection.query(
         query_embeddings=[q_emb],
         n_results=k,
         where=where or None,
@@ -138,6 +187,12 @@ def upsert_batch(collection, items):
 
 def index_all(items):
     print(f"🚀 Starting indexing of {len(items)} item(s)...")
+    try:
+        # Get a collection instance for the indexing process
+        collection = get_chroma_collection()
+    except Exception as e:
+        print(f"🔥 Indexing failed: Cannot connect to ChromaDB. {e}")
+        return
     total = len(items)
     for i in range(0, total, BATCH_SIZE):
         batch = items[i:i+BATCH_SIZE]
