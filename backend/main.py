@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 # --- Imports from our local files ---
 # We import the agent creation function and ResponseFormat from our new agent.py
 from agent import create_etas_agent, ResponseFormat
-from vector_store_search import search_etas_documents, get_download_url
+from vector_store_search import search_etas_documents #, get_download_url
 
 # --- API Data Models ---
 # These classes define the structure of JSON data for requests and responses.
@@ -148,7 +148,7 @@ async def direct_search(request_body: SearchRequest):
             meta = hit.get('meta', {})
             score = hit.get('score', 0.0)
             
-            download_url = get_download_url(meta.get('id', '')) if meta.get('id') else None
+#            download_url = get_download_url(meta.get('id', '')) if meta.get('id') else None
 
             formatted_results.append(
                 SearchResult(
@@ -156,7 +156,7 @@ async def direct_search(request_body: SearchRequest):
                     product=meta.get('product', 'N/A'),
                     type=meta.get('type', 'N/A'),
                     id=meta.get('id', 'N/A'),
-                    download_url=download_url,
+#                    download_url=download_url,
                     score=score
                 )
             )
