@@ -5,7 +5,7 @@
 
 # Ignore local database files
 chroma/
-
+agent_state.sqlite
 
 __pycache__/
 
