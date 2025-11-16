@@ -739,7 +739,7 @@
 
         async function handleSearch(query) {
             resultsContainer.innerHTML = ''; // Vorherige Ergebnisse löschen
-            const k = 5;
+            const k = 10;
 
             try {
                 const response = await fetch(API_URL, {
@@ -770,7 +770,7 @@
                     nameDiv.textContent = item.name;
 
                     const infoDiv = document.createElement('div');
-                    infoDiv.textContent = `${item.product} | ${item.type} | Score: ${item.score.toFixed(3)}`;
+                    infoDiv.textContent = `${item.product} | ${item.type} | Score: ${item.score.toFixed(3)} | Download: ${item.download_url}`;
 
                     div.appendChild(nameDiv);
                     div.appendChild(infoDiv);
