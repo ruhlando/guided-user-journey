@@ -1,6 +1,6 @@
 # ETAS Download Search Improvement Project
 
-This repository contains the project to improve the search function within the download area of the ETAS website (etas.com).
+This repository contains the project to improve the search function within the Download Center of the ETAS website (etas.com).
 
 The project was developed as part of an integration seminar at the **DHWB Heilbronn** in cooperation with **Etas**. Currently, documents on the website are difficult to find because the existing search does not function well.
 
@@ -75,7 +75,7 @@ The scripts in the `jobs` directory are used to scrape information from the Etas
 
 4.  **`create_embedding_data.py`**: Enriches the metadata using an LLM (via Bosch LLM Farm). This process helps classify documents (e.g., as product information, an FAQ, or a patch) and extract the specific product name. This data is primarily derived from the document descriptions, so its quality is dependent on the source descriptions.
 
-5.  **`download_files`**: By default, this script downloads all `.pdf` files located in the FAQ folder. The file type is identified using Magic Bytes and can be changed to other file types if
+5.  **`download_files.py`**: By default, this script downloads all `.pdf` files located in the FAQ folder. The file type is identified using Magic Bytes and can be changed to other file types if
     necessary. The download path can also be adjusted.
 
 ---
