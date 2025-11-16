@@ -67,6 +67,7 @@ app = FastAPI(
 )
 
 # --- CORS (Cross-Origin Resource Sharing) ---
+# This enables cross-origin requests for local development.
 # This allows your frontend (e.g., http://127.0.0.1:5500)
 # to make requests to this backend.
 
