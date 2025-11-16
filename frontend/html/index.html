@@ -699,9 +699,22 @@
 
     <script src="js/index.js"></script>
     <script>
-        //const API_URL = 'https://etas.dev-depot.de/api/search';
-        const API_URL = 'http://localhost:8000/api/search';
-        
+        const API_URL = 'https://etas.dev-depot.de/api/search';
+        //const API_URL = 'http://localhost:8001/search';
+
+
+        const TOKEN_URL_TEMPLATE = 'https://dxf-services.bosch.com/dxf-download-service-2-0-0/v1/dxf-etas-v5/etas/file/{{id}}/download?watermarkingEnabled=false'; 
+
+        const HEADERS = {
+                        "User-Agent": "Mozilla/5.0",
+                        "Accept": "application/json, text/plain, */*",
+                        "Content-Type": "application/json",
+                        "Origin": "https://www.etas.com",
+                        "Referer": "https://www.etas.com/",
+                        "Connection": "keep-alive",
+                    };
+
+
         const searchInput = document.getElementById('searchInput');
         const searchButton = document.getElementById('searchButton');
         const modal = document.getElementById('resultModal');
@@ -759,24 +772,130 @@
             }
         }
 
+        /**
+         * Löst einen künstlichen Download im Browser aus.
+         * @param {string} downloadUrl - Die URL zur Datei, die heruntergeladen werden soll.
+         * @param {string} filename - Der vorgeschlagene Dateiname.
+         */
+        function triggerDownload(downloadUrl, filename) {
+            console.log(`Triggering download for URL: ${downloadUrl}`);
+            const a = document.createElement('a');
+            a.href = downloadUrl;
+            
+            // Schlägt einen Dateinamen vor.
+            // Funktioniert bei Cross-Origin-Anfragen möglicherweise nicht wie erwartet.
+            a.download = filename || 'download'; 
+            
+            a.style.display = 'none'; 
+            document.body.appendChild(a);
+            
+            a.click(); // Simuliere Klick
+            
+            document.body.removeChild(a); // Räume das Link-Element wieder auf
+        }
+
+        /**
+         * Holt einen Token und startet den Download.
+         * @param {string} id - Die Dokumenten-ID
+         * @param {HTMLElement} button - Der geklickte Button (zum Deaktivieren)
+         */
+        async function getDownloadTokenAndStart(id, button) {
+            const url = TOKEN_URL_TEMPLATE.replace("{{id}}", id);
+            console.log(`Fetching download token from: ${url}`);
+            
+            // Button deaktivieren und Lade-Icon anzeigen
+            button.disabled = true;
+            const icon = button.querySelector('i');
+            const originalIconClass = icon.className;
+            icon.className = 'bi bi-hourglass-split'; // Lade-Icon
+
+            try {
+                const response = await fetch(url, {
+                    method: 'GET',
+                    headers: HEADERS
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+                const token = data.token; // In JS ist data.token üblicher als data.get("token")
+
+                if (token) {
+                    console.log(`✅ Fetched download token for id '${id}'`);
+                    
+                    triggerDownload(token, id);
+                } else {
+                    console.error(`❌ No download token found in response for id '${id}'`);
+                    alert(`Fehler: Es konnte kein Download-Link für ID ${id} gefunden werden.`);
+                }
+            } catch (error) {
+                console.error(`❌ Error fetching download token for id '${id}':`, error);
+                alert(`Ein Fehler ist aufgetreten: ${error.message}`);
+            } finally {
+                // Button wieder aktivieren und Icon zurücksetzen, egal was passiert
+                button.disabled = false;
+                icon.className = originalIconClass;
+            }
+        }
+
+        /**
+         * Zeigt das Modal mit Ergebnissen UND Download-Buttons.
+         */
         function showResultsModal(results) {
             resultsContainer.innerHTML = '';
             if (!results || results.length === 0) {
                 resultsContainer.innerHTML = '<p>Keine Ergebnisse gefunden.</p>';
             } else {
                 results.forEach(item => {
-                    const div = document.createElement('div');
+                    // Haupt-Container für das Item (verwendet Flexbox)
+                    const itemDiv = document.createElement('div');
+                    itemDiv.style.display = 'flex';
+                    itemDiv.style.justifyContent = 'space-between';
+                    itemDiv.style.alignItems = 'center';
+                    itemDiv.style.padding = '8px 0'; // Style vom CSS übernommen
+                    itemDiv.style.borderBottom = '1px solid #eee'; // Style vom CSS übernommen
+
+                    // Container für den Text-Inhalt (Name, Info)
+                    const textContentDiv = document.createElement('div');
 
                     const nameDiv = document.createElement('div');
                     nameDiv.textContent = item.name;
+                    nameDiv.style.fontWeight = '700';
+                    nameDiv.style.color = '#164293';
 
                     const infoDiv = document.createElement('div');
-                    infoDiv.textContent = `${item.product} | ${item.type} | Score: ${item.score.toFixed(3)} | Download: ${item.download_url}`;
+                    infoDiv.textContent = `${item.product} | ${item.type} | Score: ${item.score.toFixed(3)} | ID: ${item.id}`;
+                    infoDiv.style.fontSize = '12px';
+                    infoDiv.style.color = '#666';
 
-                    div.appendChild(nameDiv);
-                    div.appendChild(infoDiv);
+                    textContentDiv.appendChild(nameDiv);
+                    textContentDiv.appendChild(infoDiv);
 
-                    resultsContainer.appendChild(div);
+                    // Download-Button
+                    const downloadButton = document.createElement('button');
+ 
+                    downloadButton.className = 'btn btn-primary btn-sm'; 
+                    downloadButton.style.marginLeft = '10px'; // Etwas Abstand
+                    downloadButton.setAttribute('aria-label', `Download ${item.name}`);
+                    
+                    // Bootstrap Icon
+                    const icon = document.createElement('i');
+                    icon.className = 'bi bi-download';
+                    downloadButton.appendChild(icon);
+
+                    // Click-Event-Listener hinzufügen
+                    downloadButton.onclick = () => {
+                        // Rufe die neue Download-Funktion auf und übergib den Button
+                        getDownloadTokenAndStart(item.id, downloadButton);
+                    };
+
+                    // Alles zusammenbauen
+                    itemDiv.appendChild(textContentDiv);
+                    itemDiv.appendChild(downloadButton);
+
+                    resultsContainer.appendChild(itemDiv);
                 });
             }
             modal.style.display = 'flex';
