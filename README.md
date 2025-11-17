@@ -55,13 +55,11 @@ The directory is structured as follows:
 * `chromaDB_helper.py`: A simple tool for managing ChromaDB.
 * `requirements.txt`: Contains all necessary Python dependencies.
 
----
+___
 
-> [!NOTE]
-> **[Insert System Architecture/Workflow Diagram Here]**
-> *(Dieses Diagramm sollte den Fluss von Frontend -> FastAPI Backend -> LangChain Agent -> ChromaDB zeigen)*
+![Architecure](./images/architecture.png)
 
----
+___
 
 ### ⚙️ Jobs (ETL Process)
 
@@ -80,9 +78,7 @@ The scripts in the `jobs` directory are used to scrape information from the Etas
 
 ---
 
-> [!NOTE]
-> **[Insert ETL/Data Flow Diagram Here]**
-> *(Dieses Diagramm sollte den Ablauf der "Jobs"-Skripte visualisieren, von crawl_data bis download_files)*
+![Data Preparation](./images/data.prep.png)
 
 ---
 
