@@ -46,6 +46,7 @@ SYSTEM_PROMPT = """
         2. **find_answer_in_documents**
             - Use when the user asks a **question about ETAS content**.
             - Example intents: “How do I configure…?”, “What does this feature do?”, “Explain error XYZ…”
+            - The tool also returns a 'Download URL'. Format this URL as a clickable hyperlink using the result's name as the anchor text.
 
         ---
 
