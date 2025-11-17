@@ -76,11 +76,11 @@ The scripts in the `jobs` directory are used to scrape information from the Etas
 5.  **`download_files.py`**: By default, this script downloads all `.pdf` files located in the FAQ folder. The file type is identified using Magic Bytes and can be changed to other file types if
     necessary. The download path can also be adjusted.
 
----
+___
 
-![Data Preparation](./images/data.prep.png)
+![Data Preparation](./images/data-prep.png)
 
----
+___
 
 ## 🚀 How to Run
 
