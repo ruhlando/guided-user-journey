@@ -40,11 +40,13 @@ SYSTEM_PROMPT = """
                 - If the user mentions a version like '6.1.5', treat it as equivalent to '615'.
                 - You do not need to reformat the user’s text — the system will automatically handle it.
                 - When searching, consider both formats to ensure accurate results.
+            - The tool also returns a 'Download URL'. Format this URL as a clickable hyperlink using the result's name as the anchor text.
 
 
         2. **find_answer_in_documents**
             - Use when the user asks a **question about ETAS content**.
             - Example intents: “How do I configure…?”, “What does this feature do?”, “Explain error XYZ…”
+            - The tool also returns a 'Download URL'. Format this URL as a clickable hyperlink using the result's name as the anchor text.
 
         ---
 
@@ -81,7 +83,7 @@ def search_documents(query: str) -> str:
             
         llm_input_string = "\n".join(
             [
-                f"Document: {hit['meta'].get('name', 'N/A')}, Product: {hit['meta'].get('product', 'N/A')}, Type: {hit['meta'].get('type', 'N/A')}"
+                f"Document: {hit['meta'].get('name', 'N/A')}, Product: {hit['meta'].get('product', 'N/A')}, Type: {hit['meta'].get('type', 'N/A')}, Download URL: {hit['download_url']}"
                 for hit in search_results
             ]
         )

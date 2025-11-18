@@ -8,6 +8,7 @@ import chromadb
 from openai import OpenAI
 import argparse
 import dotenv
+import requests
 
 dotenv.load_dotenv()
 
@@ -25,6 +26,19 @@ CHROMA_PORT = 8000
 COLLECTION_NAME = os.getenv("COLLECTION", "etas_docs")
 BATCH_SIZE = int(os.getenv("BATCH_SIZE", "128"))
 DB_PATH = "./chroma_db"  # For local persistent ChromaDB (if used)
+
+# --- HTTP HEADERS for token request ---
+HEADERS = {
+    "User-Agent": "Mozilla/5.0",
+    "Accept": "application/json, text/plain, */*",
+    "Content-Type": "application/json",
+    "Origin": "https://www.etas.com",
+    "Referer": "https://www.etas.com/",
+    "Connection": "keep-alive",
+}
+
+TOKEN_URL = "https://dxf-services.bosch.com/dxf-download-service-2-0-0/v1/dxf-etas-v5/etas/file/{{id}}/download?watermarkingEnabled=false"
+
 # ==========================
 
 # Initialize clients once and reuse them
@@ -90,11 +104,13 @@ def search_etas_documents(query_text: str, k: int = 5, where: dict = None) -> li
     
     hits = []
     for i in range(count):
+        download_url  = get_download_url(res["ids"][0][i])
         hits.append({
             "id": res["ids"][0][i],
             "score": 1 - res["distances"][0][i],
             "document": res["documents"][0][i],
             "meta": res["metadatas"][0][i],
+            "download_url": download_url,
         })
     return hits
 
@@ -146,6 +162,26 @@ def index_all(items):
         time.sleep(0.2)
     print(f"📈 Count(after)={collection.count()}")
     print("✅ Indexing done.")
+
+def get_download_url(id: str) -> str:
+    """Fetches a download token for a given document ID."""
+    url = TOKEN_URL.replace("{{id}}", id)
+    print(f"Fetching download token from: {url}")
+    try:
+        response = requests.get(url,  headers=HEADERS)
+        response.raise_for_status()
+        data = response.json()
+        token = data.get("token")
+        if token:
+            print(f"✅ Fetched download token for id '{id}'")
+            return token
+        else:
+            print(f"❌ No download token found in response for id '{id}'")
+            return None
+    except requests.exceptions.RequestException as e:
+        print(f"❌ Error fetching download token for id '{id}': {e}")
+        return None
+
 
 # ----- CLI: index or query -----
 def cli():

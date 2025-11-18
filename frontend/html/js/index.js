@@ -7,6 +7,7 @@
 const CONFIG = {
     // Replace with your actual REST API endpoint
     API_URL: "https://etas.dev-depot.de/api/chat",
+    //API_URL: "http://localhost:8001/chat",
     // Default thread identifier for conversation continuity
     THREAD_ID: "string",
     
