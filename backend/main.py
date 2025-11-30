@@ -137,7 +137,8 @@ async def direct_search(request_body: SearchRequest):
         # Call the search function directly
         raw_hits = search_etas_documents(
             query_text=request_body.query, 
-            k=request_body.k
+            k=request_body.k,
+            build_token=False
         )
         
         # Format the raw results into the SearchResponse model
