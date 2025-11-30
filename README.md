@@ -131,9 +131,24 @@ There are several ways to start this project:
 
 ## ✅ TODOs
 
-* [ ] Build a function that returns the ID of the found document, builds the download token from it, and sends this token to the frontend. (Currently, only the document *title* is returned, which is why the download functionality is not working).
+### Phase 1: Before Go-Live
 
-* [ ] Automate the `jobs` scripts: The scripts should run daily, using hash values to check for changes in the source data. If changes are detected, the embeddings must be updated automatically (i.e., embed new documents, re-embed changed ones, and delete removed ones).
+* [ ] **Automate Crawl-Jobs:**
+  * Automate the `jobs` scripts: The scripts should run daily, using hash values to check for changes in the source data. If changes are detected, the embeddings must be updated automatically (i.e., embed new documents, re-embed changed ones, and delete removed ones).
+* [ ] **Fix Download Functionality:**
+  * Build a function that returns the ID of the found document, builds the download token from it, and sends this token to the frontend. (Currently, only the document *title* is returned, which is why the download functionality is not working).
+* [ ] **Connect Qdrant:** Integrate the Qdrant vector database.
+* [ ] **Persist Chat-DB:** Ensure chat history and database states are persistent.
+* [ ] **Conduct User Tests:** Validate the system with actual users.
+* [ ] **Optimize Performance:** Improvements for response speed and resource efficiency.
+* [ ] **Implementation on etas.com:** Final deployment and integration on the main website.
+
+### Phase 2: After Go-Live (Roadmap)
+
+* [ ] **Embed Additional Documents:** Expand the scope to include more data sources (e.g., Known Issue Reports).
+* [ ] **Content Expansion Strategy:** Develop a concept for integrating further information, such as specific product details.
+* [ ] **IDE Integration:** Setup an **MCP-Server** (Model Context Protocol) to allow connection with IDEs.
+* [ ] **Monitoring & Analytics:** Implement tools to monitor system usage and evaluate chat histories.
 
 ---
 
