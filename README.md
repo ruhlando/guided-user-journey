@@ -57,7 +57,7 @@ The directory is structured as follows:
 
 ___
 
-![Architecure](./images/architecture.png)
+![Architecure](./docs/images/architecture.png)
 
 ___
 
@@ -78,7 +78,7 @@ The scripts in the `jobs` directory are used to scrape information from the Etas
 
 ___
 
-![Data Preparation](./images/data-prep.png)
+![Data Preparation](./docs/images/data-prep.png)
 
 ___
 
