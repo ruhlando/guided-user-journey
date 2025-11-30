@@ -7,8 +7,8 @@
 const CONFIG = {
     // --- Chat Configuration ---
     CHAT: {
-        //API_URL: "https://etas.dev-depot.de/api/chat",
-        API_URL: "http://localhost:8001/chat",
+        API_URL: "https://etas.dev-depot.de/api/chat",
+        //API_URL: "http://localhost:8001/chat",
         THREAD_ID: "string",
         TIMEOUT: 30000,
         MAX_MESSAGE_LENGTH: 2000,
@@ -18,8 +18,8 @@ const CONFIG = {
 
     // --- Search Configuration ---
     SEARCH: {
-        //API_URL: 'https://etas.dev-depot.de/api/search',
-        API_URL: 'http://localhost:8001/search',
+        API_URL: 'https://etas.dev-depot.de/api/search',
+        //API_URL: 'http://localhost:8001/search',
         TOKEN_URL_TEMPLATE: 'https://dxf-services.bosch.com/dxf-download-service-2-0-0/v1/dxf-etas-v5/etas/file/{{id}}/download?watermarkingEnabled=false',
         HEADERS: {
             "User-Agent": "Mozilla/5.0",
