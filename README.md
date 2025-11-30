@@ -125,7 +125,8 @@ There are several ways to start this project:
 6.  Start the FastAPI server:
     `uvicorn main:app --reload --port 8001`
 7.  The FastAPI documentation (Swagger UI) is now available at [http://127.0.0.1:8001/docs](http://127.0.0.1:8001/docs).
-8. Open `frontend/html/js/index.js` in your code editor. In the configuration section, comment out the remote API URL and uncomment the local API URL.
+8. Open `frontend/html/js/index.js` in your code editor. In the configuration section, comment out the remote API URL and uncomment the local API URL. 
+    Do this for both endpoints (/chat and /search). 
 9.  Open `frontend/html/index.html` in your browser to use the mockup.
 
 ---
