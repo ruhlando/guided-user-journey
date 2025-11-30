@@ -1,45 +1,34 @@
 # file: vector_store.py
 
-import os
-import json
-import time
-import random
-import chromadb
-from openai import OpenAI
 import argparse
-import dotenv
+import chromadb
+import json
+from openai import OpenAI
+import random
 import requests
+import time
 
-dotenv.load_dotenv()
 
-# ========= CONFIG =========
-FARM_API_KEY = os.getenv("FARM_API_KEY")
+# ======== Import Constants ========
+
+# LLM Farm (SDK) config for embeddings
+from constants import EMB_BASE_URL, EMB_DEPLOYMENT, API_VERSION, FARM_API_KEY
+
+# Chroma DB config
+from constants import CHROMA_HOST, CHROMA_PORT, DOCS_COLLECTION_NAME, DB_PATH
+
+# token URL and headers
+from constants import TOKEN_URL, HEADERS
+
+# Config for batching
+from constants import BATCH_SIZE
+
+# ==========================
+
 if not FARM_API_KEY:
     raise SystemExit("FARM_API_KEY is missing. export FARM_API_KEY=...")
 
-EMB_BASE_URL   = "https://aoai-farm.bosch-temp.com/api/openai/deployments/askbosch-prod-farm-openai-text-embedding-3-small"
-EMB_DEPLOYMENT = "askbosch-prod-farm-openai-text-embedding-3-small"
-API_VERSION    = "2024-10-21"
 
-CHROMA_HOST = "localhost"
-CHROMA_PORT = 8000
-COLLECTION_NAME = os.getenv("COLLECTION", "etas_docs")
-BATCH_SIZE = int(os.getenv("BATCH_SIZE", "128"))
-DB_PATH = "./chroma_db"  # For local persistent ChromaDB (if used)
-
-# --- HTTP HEADERS for token request ---
-HEADERS = {
-    "User-Agent": "Mozilla/5.0",
-    "Accept": "application/json, text/plain, */*",
-    "Content-Type": "application/json",
-    "Origin": "https://www.etas.com",
-    "Referer": "https://www.etas.com/",
-    "Connection": "keep-alive",
-}
-
-TOKEN_URL = "https://dxf-services.bosch.com/dxf-download-service-2-0-0/v1/dxf-etas-v5/etas/file/{{id}}/download?watermarkingEnabled=false"
-
-# ==========================
 
 # Initialize clients once and reuse them
 client = OpenAI(
@@ -53,12 +42,12 @@ chroma_client = chromadb.HttpClient(host=CHROMA_HOST, port=CHROMA_PORT)
 # ==============================================================================
 #chroma_client = chromadb.PersistentClient(path=DB_PATH)
 collection = chroma_client.get_or_create_collection(
-    name=COLLECTION_NAME,
+    name=DOCS_COLLECTION_NAME,
     metadata={"hnsw:space": "cosine"},
 )
 
 print("✅ Vector Store Service Initialized.")
-print(f"📦 Chroma Collection '{COLLECTION_NAME}' ready with {collection.count()} documents.")
+print(f"📦 Chroma Collection '{DOCS_COLLECTION_NAME}' ready with {collection.count()} documents.")
 
 def embed_texts(texts, max_retries=3):
     """Embeddings via LLM Farm using the OpenAI SDK (Azure-style)."""

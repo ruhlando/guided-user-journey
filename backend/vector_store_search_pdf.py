@@ -1,14 +1,14 @@
 # file: pdf_search_service.py
 
-import os
-import chromadb
-import time
-import random
-import json
 import argparse
-from typing import List, Optional
-from dotenv import load_dotenv
+import chromadb
+import json
+import os
+import random
 import requests
+import time
+from typing import List, Optional
+
 
 # LangChain Imports
 from langchain_core.embeddings import Embeddings
@@ -20,18 +20,24 @@ from langchain_text_splitters import RecursiveCharacterTextSplitter
 # OpenAI SDK for LLM Farm
 from openai import OpenAI
 
-
-# ========= CONFIGURATION =========
-load_dotenv()
-
-FARM_API_KEY = os.getenv("FARM_API_KEY")
-if not FARM_API_KEY:
-    raise SystemExit("FARM_API_KEY is missing. export FARM_API_KEY=...")
+# ======== Import Constants ========
 
 # LLM Farm (SDK) config for embeddings
-EMB_BASE_URL = "https://aoai-farm.bosch-temp.com/api/openai/deployments/askbosch-prod-farm-openai-text-embedding-3-small"
-EMB_DEPLOYMENT = "askbosch-prod-farm-openai-text-embedding-3-small"
-API_VERSION = "2024-10-21"
+from constants import EMB_BASE_URL, EMB_DEPLOYMENT, API_VERSION, FARM_API_KEY
+
+# Chroma DB config
+from constants import CHROMA_HOST, CHROMA_PORT, PDF_COLLECTION_NAME, DB_PATH
+
+# token URL and headers
+from constants import TOKEN_URL, HEADERS
+
+# pdf folder
+from constants import PDF_FOLDER
+
+# ========= CONFIGURATION =========
+
+if not FARM_API_KEY:
+    raise SystemExit("FARM_API_KEY is missing. export FARM_API_KEY=...")
 
 # OpenAI SDK client (uses base_url + custom header for the farm key)
 client = OpenAI(
@@ -39,24 +45,6 @@ client = OpenAI(
     base_url=EMB_BASE_URL,
     default_headers={"genaiplatform-farm-subscription-key": FARM_API_KEY},
 )
-
-PDF_FOLDER = "./faq_downloads"
-CHROMA_HOST = "localhost"
-CHROMA_PORT = 8000
-COLLECTION_NAME = "pdf_collection"
-DB_PATH = "./chroma_db"  # For local persistent ChromaDB (if used)
-
-# --- HTTP HEADERS for token request ---
-HEADERS = {
-    "User-Agent": "Mozilla/5.0",
-    "Accept": "application/json, text/plain, */*",
-    "Content-Type": "application/json",
-    "Origin": "https://www.etas.com",
-    "Referer": "https://www.etas.com/",
-    "Connection": "keep-alive",
-}
-
-TOKEN_URL = "https://dxf-services.bosch.com/dxf-download-service-2-0-0/v1/dxf-etas-v5/etas/file/{{id}}/download?watermarkingEnabled=false"
 
 # --- END CONFIGURATION ---
 
@@ -117,7 +105,7 @@ def get_vector_store() -> Optional[Chroma]:
 # === USE THIS FUNCTION FOR LOCAL CHROMA DB!(CHECK! DB_PATH=...) ===
 # ==============================================================================
 
-#ef get_vector_store() -> Optional[Chroma]:
+#def get_vector_store() -> Optional[Chroma]:
 #    print(f"[Info] Connecting to ChromaDB on {DB_PATH}...")
 #   try:
 #       chroma_client = chromadb.PersistentClient(path=DB_PATH)
@@ -130,13 +118,16 @@ def get_vector_store() -> Optional[Chroma]:
     embeddings = LLMFarmEmbeddings(client=client, deployment_name=EMB_DEPLOYMENT, api_version=API_VERSION)
     vector_store = Chroma(
         client=chroma_client,
-        collection_name=COLLECTION_NAME,
+        collection_name=PDF_COLLECTION_NAME,
         embedding_function=embeddings,
     )
-    print(f"[Info] Successfully connected to collection: '{COLLECTION_NAME}'")
+    print(f"[Info] Successfully connected to collection: '{PDF_COLLECTION_NAME}'")
     return vector_store
 
 def process_folder_and_store_batchwise(pdf_folder_path: str):
+    """
+    chunks all pdf´s in target folder
+    """
     abs_pdf_folder = os.path.abspath(pdf_folder_path)
     if not os.path.isdir(abs_pdf_folder):
         print(f"ERROR: The folder '{abs_pdf_folder}' was not found.")
@@ -213,12 +204,12 @@ def answer_from_pdfs(query: str, k: int = 3) -> str:
         return "Error: Could not connect to the PDF vector database."
 
     try:
-        # Step 1: Retrieve the most relevant documents
+        # Retrieve the most relevant documents
         initial_results: List[Document] = vector_store.similarity_search(query=query, k=k)
         if not initial_results:
             return "No relevant information was found in the documents for this query."
 
-        # Step 2: Build a context window around the top search result
+        # Build a context window around the top search result
         # This provides more context than a single chunk.
         top_doc = initial_results[0]
         source = top_doc.metadata.get('source')

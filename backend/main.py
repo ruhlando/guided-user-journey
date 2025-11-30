@@ -1,18 +1,19 @@
 # file: main.py
 
-from fastapi import FastAPI, Request, HTTPException
-from pydantic import BaseModel, Field
 from contextlib import asynccontextmanager
-from typing import Optional, List, Dict, Any
+from fastapi import FastAPI, Request, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
+from typing import Optional, List
+
 
 # --- Imports from our local files ---
-# We import the agent creation function and ResponseFormat from our new agent.py
 from agent import create_etas_agent, ResponseFormat
-from vector_store_search import search_etas_documents #, get_download_url
+from vector_store_search import search_etas_documents
+
+
 
 # --- API Data Models ---
-# These classes define the structure of JSON data for requests and responses.
 
 class ChatRequest(BaseModel):
     """API model for incoming chat requests."""
@@ -67,26 +68,23 @@ app = FastAPI(
     lifespan=lifespan  # Use the lifespan function defined above
 )
 
-# --- CORS (Cross-Origin Resource Sharing) ---
+# --- CORS Only for local development ---
 # This enables cross-origin requests for local development.
-# This allows your frontend (e.g., http://127.0.0.1:5500)
-# to make requests to this backend.
 
 origins = [
-    "http://127.0.0.1:5500",  # Your frontend's address
-    "http://localhost:5500"  # Also allow localhost
+    "http://127.0.0.1:5500",  # frontend's address
+    "http://localhost:5500"
 ]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,       # Allow the origins defined above
+    allow_origins=origins,   
     allow_credentials=True,
-    allow_methods=["*"],         # Allow all methods (GET, POST, etc.)
-    allow_headers=["*"],         # Allow all headers
+    allow_methods=["*"],        
+    allow_headers=["*"],         
 )
 
 # --- API Endpoints ---
-# These are the "routes" or "URLs" that the server will respond to.
 
 @app.post("/chat", response_model=ChatResponse)
 async def chat_with_agent(request_body: ChatRequest, request: Request):
@@ -147,8 +145,6 @@ async def direct_search(request_body: SearchRequest):
         for hit in raw_hits:
             meta = hit.get('meta', {})
             score = hit.get('score', 0.0)
-            
-#            download_url = get_download_url(meta.get('id', '')) if meta.get('id') else None
 
             formatted_results.append(
                 SearchResult(
@@ -156,7 +152,6 @@ async def direct_search(request_body: SearchRequest):
                     product=meta.get('product', 'N/A'),
                     type=meta.get('type', 'N/A'),
                     id=meta.get('id', 'N/A'),
-#                    download_url=download_url,
                     score=score
                 )
             )
