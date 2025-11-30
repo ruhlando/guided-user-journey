@@ -73,7 +73,7 @@ def embed_texts(texts, max_retries=3):
             print(f"🌩️ Retry in {backoff:.1f}s (attempt {attempt+1}/{max_retries}): {e}")
             time.sleep(backoff)
 
-def search_etas_documents(query_text: str, k: int = 5, where: dict = None) -> list[dict]:
+def search_etas_documents(query_text: str, k: int = 5, where: dict = None, build_token: bool = True) -> list[dict]:
     """
     Performs a semantic search in the ChromaDB for ETAS documents.
     Returns a list of search result dictionaries.
@@ -93,7 +93,10 @@ def search_etas_documents(query_text: str, k: int = 5, where: dict = None) -> li
     
     hits = []
     for i in range(count):
-        download_url  = get_download_url(res["ids"][0][i])
+        if build_token:
+            download_url  = get_download_url(res["ids"][0][i])
+        else:
+            download_url = None
         hits.append({
             "id": res["ids"][0][i],
             "score": 1 - res["distances"][0][i],
